@@ -1,0 +1,234 @@
+{
+  "updated_at": "2026-12-18 08:08 ET",
+  "date": "2026-12-18",
+  "mode": "DRY-RUN",
+  "budget_usd": 10000.0,
+  "bot_equity": 10000.0,
+  "bot_cash": 10000.0,
+  "bot_ret_pct": 0.0,
+  "realized_pnl_usd": 0.0,
+  "open_slots": 0,
+  "max_slots": 4,
+  "market": {
+    "spy_close": 719.14,
+    "spy_1d": 0.033,
+    "spy_above_ma": false,
+    "vix": 20.72
+  },
+  "positions": [],
+  "radar": [
+    {
+      "symbol": "IREN",
+      "name": "IREN Limited - Ordinary Shares",
+      "sector": "Financial Services",
+      "price": 13.19,
+      "ret10": -0.1908,
+      "rsi2": 86.1,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "MSTR",
+      "name": "Strategy Inc - Class A Common Stock",
+      "sector": "Technology",
+      "price": 58.8,
+      "ret10": -0.1714,
+      "rsi2": 65.7,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "ACN",
+      "name": "Accenture plc Class A Ordinary Shares (Ireland)",
+      "sector": "Technology",
+      "price": 213.98,
+      "ret10": -0.1431,
+      "rsi2": 0.5,
+      "in_zone": true,
+      "status": "VETO 8-K 2.02",
+      "sec_8k_202": true,
+      "gemini_catalyst": "earnings_or_guidance_shock",
+      "gemini_damage": 0.361
+    },
+    {
+      "symbol": "CRM",
+      "name": "Salesforce, Inc. Common Stock",
+      "sector": "Technology",
+      "price": 159.24,
+      "ret10": -0.1268,
+      "rsi2": 44.7,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "BA",
+      "name": "Boeing Company (The) Common Stock",
+      "sector": "Industrials",
+      "price": 152.2,
+      "ret10": -0.1231,
+      "rsi2": 56.3,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.  - Common Stock",
+      "sector": "Consumer Cyclical",
+      "price": 376.03,
+      "ret10": -0.1147,
+      "rsi2": 89.3,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike Holdings, Inc. - Class A Common Stock",
+      "sector": "Technology",
+      "price": 241.1,
+      "ret10": -0.1124,
+      "rsi2": 86.9,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "NBIS",
+      "name": "Nebius Group N.V. - Class A Ordinary Shares",
+      "sector": "Communication Services",
+      "price": 102.34,
+      "ret10": -0.1089,
+      "rsi2": 94.7,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow, Inc. Common Stock",
+      "sector": "Technology",
+      "price": 79.14,
+      "ret10": -0.0981,
+      "rsi2": 73.1,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "UBER",
+      "name": "Uber Technologies, Inc. Common Stock",
+      "sector": "Technology",
+      "price": 58.93,
+      "ret10": -0.0981,
+      "rsi2": 56.7,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation - Common Stock",
+      "sector": "Technology",
+      "price": 137.77,
+      "ret10": -0.085,
+      "rsi2": 89.9,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    },
+    {
+      "symbol": "C",
+      "name": "Citigroup, Inc. Common Stock",
+      "sector": "Financial Services",
+      "price": 108.27,
+      "ret10": -0.0795,
+      "rsi2": 78.9,
+      "in_zone": false,
+      "status": "VIGILANCIA",
+      "sec_8k_202": null,
+      "gemini_catalyst": null,
+      "gemini_damage": null
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2026-12-18",
+      "equity": 10000.0,
+      "ret_pct": 0.0
+    }
+  ],
+  "daily_feed": [
+    {
+      "date": "2026-12-18",
+      "mode": "DRY-RUN",
+      "vix": 20.72,
+      "open_slots": 0,
+      "actions": [
+        "VETO-8K-2.02 ACN (10d -14.3%, 8-K resultados <14d) | Gemini=earnings_or_guidance_shock dmg=36%"
+      ]
+    }
+  ],
+  "validated_benchmark": {
+    "rule": "Top-100 US Rentable (ROA>0) · -10% en 10d + RSI(2)<20 · 4×25% · Salida SMA(10)/10d · Veto SEC 8-K 2.02 (<d)",
+    "cost_note": "Costos 0.20% roundtrip · Cero lookahead · Incluye empresas deslistadas (~d)",
+    "years": [
+      {
+        "year": "2010–21*",
+        "ret": 0.123,
+        "note": "CAGR 12 años vírgenes (base pura sin filtro)"
+      },
+      {
+        "year": "2022",
+        "ret": 0.204,
+        "dd": -0.229
+      },
+      {
+        "year": "2023",
+        "ret": 0.171,
+        "dd": -0.091
+      },
+      {
+        "year": "2024",
+        "ret": 0.305,
+        "dd": -0.216
+      },
+      {
+        "year": "2025",
+        "ret": 0.827,
+        "dd": -0.191
+      },
+      {
+        "year": "2026",
+        "ret": 0.857,
+        "dd": -0.279
+      }
+    ],
+    "calmar_22_25": 1.78,
+    "dd_22_25": -0.208,
+    "placebo_wins": "197/200 (98.5%)"
+  }
+}
