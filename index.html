@@ -296,6 +296,7 @@
         <div class="nav-tabs" role="tablist" aria-label="Secciones del terminal">
           <button class="nav-tab" role="tab" aria-selected="true" data-view="live">US en Vivo</button>
           <button class="nav-tab" role="tab" aria-selected="false" data-view="crypto">Cripto 4H</button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-view="arena">Liga en Vivo</button>
           <button class="nav-tab" role="tab" aria-selected="false" data-view="validation">Validación</button>
           <button class="nav-tab" role="tab" aria-selected="false" data-view="rules">Cómo Opera</button>
         </div>
@@ -580,6 +581,76 @@
           </div>
         </div>
         <ul class="feed-list" id="c3FeedList"></ul>
+      </section>
+    </section>
+
+    <!-- VIEW 2.5: ARENA (LIGA EN VIVO) -->
+    <section id="view-arena" class="view-hidden">
+      <div class="climate-bar" style="margin-top:22px;" aria-label="Radar de Estruendos a 2 años">
+        <div class="climate-card">
+          <div class="climate-head">
+            <span class="climate-title">Radar de Estruendo 2 Años · Bitcoin (-55%)</span>
+            <span class="badge watch" id="crashBtcBadge">Cargando</span>
+          </div>
+          <div class="climate-desc mono" id="crashBtcMain">Calculando caída desde máximo de 1 año...</div>
+          <div class="climate-action" id="crashBtcNote"></div>
+        </div>
+        <div class="climate-card">
+          <div class="climate-head">
+            <span class="climate-title">Radar de Estruendo 2 Años · Nasdaq QQQ (-25%)</span>
+            <span class="badge watch" id="crashQqqBadge">Cargando</span>
+          </div>
+          <div class="climate-desc mono" id="crashQqqMain">Calculando caída desde máximo de 1 año...</div>
+          <div class="climate-action" id="crashQqqNote"></div>
+        </div>
+      </div>
+
+      <section class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Liga Acciones US en Vivo (Campeón vs 3 Retadores)</h2>
+            <div class="panel-sub">Compiten diario a las 15:50 ET sobre los mismos precios reales y SEC EDGAR fresco ($10,000 virtuales c/u · 0.10% costo)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Competidor</th>
+                <th>Rol</th>
+                <th class="num">Patrimonio</th>
+                <th class="num">Retorno</th>
+                <th>Cupos / Activos</th>
+                <th>Última jugada</th>
+              </tr>
+            </thead>
+            <tbody id="arenaUsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Liga Cripto 4H en Vivo (Campeón vs 3 Retadores)</h2>
+            <div class="panel-sub">Compiten cada 4 horas 24/7 con Binance Vision real ($10,000 virtuales c/u · 0.20% costo + 5%/año borrow en shorts)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Competidor</th>
+                <th>Rol</th>
+                <th class="num">Patrimonio</th>
+                <th class="num">Retorno</th>
+                <th>Cupos / Activos</th>
+                <th>Última jugada</th>
+              </tr>
+            </thead>
+            <tbody id="arenaCrBody"></tbody>
+          </table>
+        </div>
       </section>
     </section>
 
@@ -1071,6 +1142,51 @@
       svgEl.innerHTML = `<line x1="${padL}" y1="${baseY}" x2="${w - padR}" y2="${baseY}" stroke="#2f3b4c" stroke-width="1"/>${bars}`;
     }
 
+    function renderArena(d) {
+      const cr = d.crash_radar || {};
+      if (cr.btc) {
+        const b = cr.btc;
+        const badge = document.getElementById("crashBtcBadge");
+        badge.textContent = b.status_label;
+        badge.className = "badge " + (b.tone || "watch");
+        document.getElementById("crashBtcMain").textContent = `$${Math.round(b.price).toLocaleString("en-US")} · Máx 1 año $${Math.round(b.high_1y).toLocaleString("en-US")} (${fmtPct(b.dd_1y, 1)})`;
+        document.getElementById("crashBtcNote").textContent = b.hist_note;
+      }
+      if (cr.qqq) {
+        const q = cr.qqq;
+        const badge = document.getElementById("crashQqqBadge");
+        badge.textContent = q.status_label;
+        badge.className = "badge " + (q.tone || "watch");
+        document.getElementById("crashQqqMain").textContent = `$${Number(q.price).toFixed(2)} · Máx 1 año $${Number(q.high_1y).toFixed(2)} (${fmtPct(q.dd_1y, 1)})`;
+        document.getElementById("crashQqqNote").textContent = q.hist_note;
+      }
+
+      const paintLeague = (tbodyId, rows) => {
+        const tb = document.getElementById(tbodyId);
+        if (!rows || !rows.length) {
+          tb.innerHTML = `<tr><td colspan="6" class="empty-state">La liga registrará la primera ronda en la próxima ejecución automática.</td></tr>`;
+          return;
+        }
+        tb.innerHTML = rows.map((r) => {
+          const rCls = r.ret_pct > 0 ? "pos" : r.ret_pct < 0 ? "neg" : "";
+          const roleCls = r.role === "Campeón" ? "ok" : "watch";
+          const syms = (r.active_symbols || []).length ? r.active_symbols.join(", ") : "100% efectivo";
+          return `<tr>
+            <td><div class="sym-cell"><span class="sym-ticker">${esc(r.name)}</span><span class="sym-name">${esc(r.rule)}</span></div></td>
+            <td><span class="badge ${roleCls}">${esc(r.role)}</span></td>
+            <td class="num mono">${fmtUsd(r.equity)}</td>
+            <td class="num mono ${rCls}">${fmtPct(r.ret_pct, 2)}</td>
+            <td class="mono">${r.open_slots}/${r.max_slots} · ${esc(syms)}</td>
+            <td style="font-size:12px; color:var(--ink-muted); max-width:340px;">${esc(r.last_action)}</td>
+          </tr>`;
+        }).join("");
+      };
+
+      const ar = d.arena || {};
+      paintLeague("arenaUsBody", ar.us || []);
+      paintLeague("arenaCrBody", ar.crypto || []);
+    }
+
     function renderAll() {
       if (!DATA) return;
       renderKpis(DATA);
@@ -1078,6 +1194,7 @@
       renderPositions(DATA);
       renderRadar(DATA);
       renderCrypto(DATA);
+      renderArena(DATA);
       renderFeed(DATA);
       drawBarChart(document.getElementById("benchUsSvg"), DATA.validated_benchmark?.years, "#22c55e");
       drawBarChart(document.getElementById("benchCrSvg"), DATA.crypto?.validated_majors?.years, "#38bdf8");
@@ -1087,7 +1204,7 @@
       btn.addEventListener("click", () => {
         const target = btn.dataset.view;
         document.querySelectorAll(".nav-tab").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        ["live", "crypto", "validation", "rules"].forEach((v) => {
+        ["live", "crypto", "arena", "validation", "rules"].forEach((v) => {
           document.getElementById(`view-${v}`).classList.toggle("view-hidden", v !== target);
         });
       });
