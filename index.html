@@ -209,6 +209,30 @@
       gap: 22px; margin-top: 22px; align-items: start;
     }
 
+    /* Climate semaphore bar */
+    .climate-bar {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 16px; margin-top: 16px;
+    }
+    .climate-card {
+      background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .climate-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .climate-title { font-size: 12px; letter-spacing: 0.01em; color: var(--ink-muted); font-weight: 600; }
+    .climate-desc { font-size: 13px; color: var(--ink); line-height: 1.45; }
+    .climate-action { font-size: 12px; color: var(--ink-muted); }
+    .climate-pills { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--ink-muted); padding-top: 4px; border-top: 1px solid var(--rule); }
+    .climate-pills strong { color: var(--ink); font-weight: 600; }
+
+    .c3-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 22px; background: var(--surface); border: 1px solid var(--rule);
+      border-radius: 10px; overflow: hidden;
+    }
+    .c3-cell { padding: 14px 16px; border-right: 1px solid var(--rule); }
+    .c3-cell:last-child { border-right: 0; }
+
     .prose { padding: 18px; max-width: 68ch; color: var(--ink-muted); font-size: 14px; }
     .prose h3 { color: var(--ink); font-size: 14px; margin: 18px 0 8px; }
     .prose h3:first-child { margin-top: 0; }
@@ -236,7 +260,9 @@
     @media (max-width: 1024px) {
       .ledger-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .ledger-cell { border-bottom: 1px solid var(--rule); }
-      .charts-row { grid-template-columns: 1fr; }
+      .charts-row, .climate-bar { grid-template-columns: 1fr; }
+      .c3-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .c3-cell { border-bottom: 1px solid var(--rule); }
       .desk, .val-grid, .crypto-top { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
@@ -311,9 +337,31 @@
         <div class="ledger-meta" id="kpiVixNote">Actualizando</div>
       </div>
       <div class="ledger-cell">
-        <div class="ledger-label">Bitcoin 4H (C4H)</div>
+        <div class="ledger-label">Bitcoin 4H (C3 Papel)</div>
         <div class="ledger-val mono" id="kpiBtc">...</div>
         <div class="ledger-meta mono" id="kpiBtcState">Actualizando</div>
+      </div>
+    </section>
+
+    <section class="climate-bar" aria-label="Semáforo de clima del mercado">
+      <div class="climate-card">
+        <div class="climate-head">
+          <span class="climate-title">Semáforo Bolsa US (Enrutador de Clima)</span>
+          <span class="badge watch" id="climateUsBadge">Cargando</span>
+        </div>
+        <div class="climate-desc" id="climateUsSummary">Leyendo sectores, tendencia y volatilidad...</div>
+        <div class="climate-action" id="climateUsAction"></div>
+        <div class="climate-pills mono" id="climateUsPills"></div>
+      </div>
+
+      <div class="climate-card">
+        <div class="climate-head">
+          <span class="climate-title">Semáforo Cripto 4H + Mezcla 60/40</span>
+          <span class="badge watch" id="climateCrBadge">Cargando</span>
+        </div>
+        <div class="climate-desc" id="climateCrSummary">Leyendo Bitcoin 4H y simulador C3 Spot...</div>
+        <div class="climate-action" id="climateCrAction"></div>
+        <div class="climate-pills mono" id="climateComboPills"></div>
       </div>
     </section>
 
@@ -435,12 +483,35 @@
 
     <!-- VIEW 2: CRYPTO 4H -->
     <section id="view-crypto" class="view-hidden">
+      <div class="c3-strip" aria-label="Resumen Bot Papel Cripto C3">
+        <div class="c3-cell">
+          <div class="ledger-label">Patrimonio C3 Papel</div>
+          <div class="ledger-val mono" id="c3Equity">...</div>
+          <div class="ledger-meta mono" id="c3Ret">Retorno 0.00%</div>
+        </div>
+        <div class="c3-cell">
+          <div class="ledger-label">Efectivo USDT</div>
+          <div class="ledger-val mono" id="c3Cash">...</div>
+          <div class="ledger-meta mono" id="c3Mode">Solo Spot · 0% cortos</div>
+        </div>
+        <div class="c3-cell">
+          <div class="ledger-label">Bloque 30% BTC Spot</div>
+          <div class="ledger-val mono" id="c3BtcSpot">En USDT</div>
+          <div class="ledger-meta mono" id="c3BtcSpotSub">Se activa si BTC &gt; SMA1200</div>
+        </div>
+        <div class="c3-cell">
+          <div class="ledger-label">Cupos Pánico 4H</div>
+          <div class="ledger-val mono" id="c3Slots">0 / 4</div>
+          <div class="ledger-meta mono" id="c3Updated">Corre cada 4h</div>
+        </div>
+      </div>
+
       <div class="crypto-top">
         <div class="panel">
           <div class="panel-head">
             <div>
               <h2 class="panel-title">Bitcoin 4H vs Filtro Maestro SMA(1200)</h2>
-              <div class="panel-sub">Regla C4H: solo compra pánicos de −12% en 40h cuando BTC cotiza encima de su SMA(1200)</div>
+              <div class="panel-sub">Motor C3 Solo Spot: en alcista mantiene 30% BTC + caza caídas −12%; en bajista 100% USDT</div>
             </div>
             <span class="badge" id="btcRegimeBadge">Cargando</span>
           </div>
@@ -480,7 +551,7 @@
         <div class="panel-head">
           <div>
             <h2 class="panel-title">Radar Cripto 4H · 10 Majors Pre-2022 (Sin sesgo de supervivencia)</h2>
-            <div class="panel-sub">Gatillo: caída ≤ −12% en 10 velas 4h (40h) + RSI(2) &lt; 15 · Correlación +0.02 con bolsa US</div>
+            <div class="panel-sub">C3 Papel (Solo Spot): compra ≤ −12% en 40h + RSI(2) &lt; 15 si BTC &gt; SMA1200 · RADAR SHORT es solo observacional experimental</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -493,12 +564,22 @@
                 <th class="num">RSI(2)</th>
                 <th class="num">vs SMA10</th>
                 <th class="num">Curva 30v</th>
-                <th>Estado C4H</th>
+                <th>Estado C3</th>
               </tr>
             </thead>
             <tbody id="cryptoBody"></tbody>
           </table>
         </div>
+      </section>
+
+      <section class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Bitácora Bot Papel Cripto C3 (cada 4 horas)</h2>
+            <div class="panel-sub">Registro automático en GitHub Actions con precios reales de Binance Vision (costo 0.20% incluido)</div>
+          </div>
+        </div>
+        <ul class="feed-list" id="c3FeedList"></ul>
       </section>
     </section>
 
@@ -508,8 +589,8 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Motor US O5 · Rendimiento Anual (0.20% costo)</h2>
-              <div class="panel-sub">Regla SEC 8-K Item 2.02 (&lt;d) · Calmar 22–25: +1.78 · DD: −20.8%</div>
+              <h2 class="panel-title">Motor US O5 · Rendimiento Anual (0.10%–0.20%)</h2>
+              <div class="panel-sub">Regla SEC 8-K Item 2.02 (&lt;d) · Calmar 22–25: +1.96 · DD: −20.5%</div>
             </div>
           </div>
           <div class="chart-box">
@@ -521,13 +602,13 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Motor Cripto 4H · Solo 10 Majors Limpias (0.20%)</h2>
-              <div class="panel-sub">Sin altcoins sobrevivientes · DD máx 5 años: −12.5% · Calmar: +1.03</div>
+              <h2 class="panel-title">Motor Cripto C3 Solo Spot · 10 Majors Pre-2022 (0.20%)</h2>
+              <div class="panel-sub">30% BTC en alcista + Pánico −12% · DD máx: −12.5% · Calmar: +1.92</div>
             </div>
           </div>
           <div class="chart-box">
             <svg class="chart-svg tall" id="benchCrSvg" viewBox="0 0 540 220" role="img" aria-label="Rendimiento anual motor Cripto 4H"></svg>
-            <div class="chart-caption mono"><span>Correlación diaria con US O5: +0.02</span><span>Filtro BTC &gt; SMA1200</span></div>
+            <div class="chart-caption mono"><span>Señal −12% en Bull: +3.72% media 40h (68.6% acierto)</span><span>Mezcla 60/40: DD −13.7% · Calmar 2.46</span></div>
           </div>
         </div>
       </div>
@@ -535,8 +616,9 @@
       <section class="panel" style="margin-top:22px;">
         <div class="panel-head"><h2 class="panel-title">Auditoría Honesta (Qué es real y qué riesgo existe)</h2></div>
         <div class="prose">
-          <p><strong>Motor US O5:</strong> sobrevivió 12 años vírgenes previos (2010–2021: +300.3%, 132 trades en empresas deslistadas). En 2022–2026 la regla determinista de vetar SEC 8-K Item 2.02 superó a Gemini en retorno y drawdown. <strong>Riesgo real:</strong> en 2025 y 2026 cerca del 82% de la ganancia provino de 5 acciones hiper-volátiles de IA/semis; la expectativa prudente a largo plazo es 15% a 35% anual con caídas de 20% a 35%.</p>
-          <p><strong>Motor Cripto 4H:</strong> auditado únicamente sobre 10 Majors existentes antes de 2022 para eliminar sesgo de supervivencia. Su rol principal es <strong>estabilidad</strong>: correlación +0.02 con acciones de EE. UU. y protección automática en efectivo durante mercados bajistas de Bitcoin (0% pérdida en el crash de 2022 y drawdown de −2.6% en 2026).</p>
+          <p><strong>Motor US O5:</strong> sobrevivió 12 años vírgenes previos (2010–2021: +300% a +370%, incluyendo 132 trades en empresas deslistadas). Vetar SEC 8-K Item 2.02 en los 14 días previos sube 2022–2025 a +284.9% (Calmar 1.96). <strong>Riesgo real:</strong> en 2025–2026 cerca del 78% de la ganancia vino de 5 acciones muy volátiles de IA/semis, y la expectativa prudente a largo plazo es 15% a 35% anual con caídas de 20% a 35%.</p>
+          <p><strong>Motor Cripto C3 (Solo Spot):</strong> auditado únicamente sobre 10 Majors existentes antes de 2022 (sin sesgo de supervivencia). En mercado alcista (BTC &gt; SMA1200) combina 30% BTC Spot con caza de caídas de −12% (+136.7% en 2022–2025, Calmar 1.92, señal cruda +3.72%/40h con 68.6% de acierto). En mercado bajista se protege 100% en USDT. Los shorts en bajista (C4) tienen señal cruda débil (+0.12%/40h) y por eso quedan solo en modo observacional.</p>
+          <p><strong>Cartera combinada 60% US + 40% C3 Spot:</strong> en 2022–2025 logró +217.4% reduciendo el susto máximo de −20.5% a −13.7% (Calmar 2.46) y +59.5% en 2026 OOS, sin deuda ni cortos.</p>
         </div>
       </section>
     </section>
@@ -546,16 +628,16 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Protocolo Operativo Diario (Lun–Vie · 15:50 ET)</h2>
+            <h2 class="panel-title">Protocolo Operativo Automático (US Diario + Cripto cada 4H)</h2>
             <div class="panel-sub">Corre gratis en GitHub Actions · Cero Postgres · Cero PC encendido</div>
           </div>
         </div>
         <ol class="steps-list">
-          <li><span class="step-idx mono">01</span><div class="step-body"><strong>Reloj de mercado y protección DST</strong><span>Verifica con Alpaca que la bolsa esté abierta hoy y confirma ventana exacta 15:00 a 15:59 hora de Nueva York.</span></div></li>
-          <li><span class="step-idx mono">02</span><div class="step-body"><strong>Salidas primero sobre posiciones del bot</strong><span>Cierra únicamente cupos abiertos por este motor al cruzar sobre SMA(10), al cumplir 10 sesiones o ante un Form 8-K oficial de crisis (Ítems 1.05, 2.06, 4.02, 5.02).</span></div></li>
-          <li><span class="step-idx mono">03</span><div class="step-body"><strong>Escaneo dinámico del Top-100 US + 10 Majors Cripto 4H</strong><span>Rankea acciones líquidas en vivo, exige ROA &gt; 0 en SEC EDGAR, detecta pánicos ≤ −10% (10d) con RSI(2) &lt; 20 y actualiza en paralelo el radar Cripto 4H de Binance Vision.</span></div></li>
-          <li><span class="step-idx mono">04</span><div class="step-body"><strong>Filtro SEC 8-K Item 2.02 + Asesor Gemini Decision 2</strong><span>Descarta caídas con resultados 8-K en los últimos 14 días previos y registra el diagnóstico de Gemini Decision 2 en la bitácora.</span></div></li>
-          <li><span class="step-idx mono">05</span><div class="step-body"><strong>Ejecución fraccionaria idempotente y publicación web</strong><span>Envia órdenes fraccionarias (4 × 25%) con ID único diario y actualiza automáticamente esta página en GitHub Pages.</span></div></li>
+          <li><span class="step-idx mono">01</span><div class="step-body"><strong>Bot US Diario (Lun–Vie · 15:50 ET)</strong><span>Verifica reloj de Alpaca y ventana exacta de Nueva York. Revisa salidas primero: SMA(10), tope 10 sesiones o crisis SEC 8-K grave (Ítems 1.05, 2.06, 4.02).</span></div></li>
+          <li><span class="step-idx mono">02</span><div class="step-body"><strong>Semáforo de Clima US (4 fases observables)</strong><span>Mide SPY vs SMA(200), volatilidad 5d/20d, amplitud de 9 sectores SPDR y TLT. Clasifica el día en Calma Alcista, Rotación Normal, Susto Inicial o Capitulación.</span></div></li>
+          <li><span class="step-idx mono">03</span><div class="step-body"><strong>Escaneo Top-100 US + Filtro SEC 8-K 2.02</strong><span>Exige ROA &gt; 0 en SEC EDGAR, caída ≤ −10% en 10d con RSI(2) &lt; 20, y descarta cualquier acción con resultados 8-K 2.02 en los últimos 14 días previos.</span></div></li>
+          <li><span class="step-idx mono">04</span><div class="step-body"><strong>Bot Papel Cripto 4H C3 (24/7 cada 4 horas)</strong><span>Consulta Binance Vision gratis al cierre de cada vela 4H UTC. Si BTC &gt; SMA(1200), mantiene 30% en BTC Spot y caza caídas −12% en 10 Majors; si BTC &lt; SMA(1200), protege 100% en USDT.</span></div></li>
+          <li><span class="step-idx mono">05</span><div class="step-body"><strong>Publicación web segura</strong><span>Actualiza automáticamente esta página en GitHub Pages sin exponer llaves privadas ni el saldo completo de tu cuenta.</span></div></li>
         </ol>
       </div>
     </section>
@@ -715,11 +797,56 @@
       if (cr.available) {
         document.getElementById("kpiBtc").textContent = "$" + Math.round(cr.btc_price).toLocaleString("en-US");
         const bs = document.getElementById("kpiBtcState");
-        bs.textContent = cr.regime_active ? `ACTIVO (${fmtPct(cr.btc_vs_sma, 1)})` : `EN CASH (${fmtPct(cr.btc_vs_sma, 1)})`;
+        bs.textContent = cr.regime_active ? `ALCISTA (${fmtPct(cr.btc_vs_sma, 1)})` : `BAJISTA · USDT (${fmtPct(cr.btc_vs_sma, 1)})`;
         bs.className = "ledger-meta mono " + (cr.regime_active ? "pos" : "warn");
       } else {
         document.getElementById("kpiBtc").textContent = "N/D";
         document.getElementById("kpiBtcState").textContent = "Sin feed 4h";
+      }
+
+      renderClimate(d);
+    }
+
+    function renderClimate(d) {
+      const cl = (d.market || {}).climate;
+      const usBadge = document.getElementById("climateUsBadge");
+      if (cl) {
+        usBadge.textContent = cl.label;
+        usBadge.className = "badge " + (cl.tone === "green" ? "ok" : cl.tone === "amber" ? "trigger" : "watch");
+        document.getElementById("climateUsSummary").textContent = cl.summary;
+        document.getElementById("climateUsAction").textContent = cl.action_us;
+        document.getElementById("climateUsPills").innerHTML = `
+          <span>SPY vs 200d: <strong class="${cl.spy_vs_sma200_pct >= 0 ? "pos" : "neg"}">${cl.spy_vs_sma200_pct >= 0 ? "+" : ""}${cl.spy_vs_sma200_pct.toFixed(1)}%</strong></span>
+          <span>Sectores sanos: <strong>${cl.breadth_count}/${cl.breadth_total}</strong></span>
+          <span>Vol 20d: <strong>${cl.vol20_ann_pct.toFixed(0)}%</strong></span>
+          <span>Bonos TLT: <strong>${cl.tlt_bull ? "Refugio activo" : "Débil"}</strong></span>
+        `;
+      } else {
+        usBadge.textContent = "Sin dato";
+      }
+
+      const cr = d.crypto || {};
+      const paper = cr.paper || null;
+      const combo = d.combo_60_40 || null;
+      const crBadge = document.getElementById("climateCrBadge");
+      if (cr.available) {
+        crBadge.textContent = cr.regime_active ? "Bitcoin Alcista · C3 Activo" : "Bitcoin Bajista · En USDT";
+        crBadge.className = "badge " + (cr.regime_active ? "ok" : "trigger");
+        document.getElementById("climateCrSummary").textContent = cr.regime_active
+          ? "Bitcoin cotiza arriba de su media de 200 días: el bot C3 mantiene 30% BTC Spot y caza caídas de -12%."
+          : "Bitcoin cotiza debajo de su media de 200 días: el bot C3 Spot se queda 100% en USDT protegiendo capital.";
+        document.getElementById("climateCrAction").textContent = paper
+          ? `Bot C3 Papel: ${fmtUsd(paper.equity)} (${fmtPct(paper.ret_pct, 2)}) · ${paper.open_slots}/${paper.max_slots} cupos · Última vela: ${paper.updated_at}`
+          : "Simulador C3 Papel se actualiza cada 4 horas con Binance Vision.";
+      } else {
+        crBadge.textContent = "Sin feed 4h";
+      }
+      if (combo) {
+        document.getElementById("climateComboPills").innerHTML = `
+          <span>Mezcla 60% US + 40% C3: <strong>${fmtUsd(combo.equity)}</strong></span>
+          <span>Retorno vivo: <strong class="${combo.ret_pct >= 0 ? "pos" : "neg"}">${fmtPct(combo.ret_pct, 2)}</strong></span>
+          <span>Validado 22-25: <strong>+217% · DD -13.7%</strong></span>
+        `;
       }
     }
 
@@ -859,10 +986,37 @@
         hoverElId: "btcHover", fmtY: (v) => `$${(v / 1000).toFixed(1)}k`,
       });
 
+      const paper = cr.paper || null;
+      if (paper) {
+        document.getElementById("c3Equity").textContent = fmtUsd(paper.equity);
+        const c3r = document.getElementById("c3Ret");
+        c3r.textContent = `Retorno ${fmtPct(paper.ret_pct, 2)} · ${paper.closed_trades || 0} cerradas`;
+        c3r.className = "ledger-meta mono " + (paper.ret_pct > 0 ? "pos" : paper.ret_pct < 0 ? "neg" : "");
+        document.getElementById("c3Cash").textContent = fmtUsd(paper.cash_usd);
+        document.getElementById("c3BtcSpot").textContent = paper.btc_spot ? fmtUsd(paper.btc_spot.market_value) : "En USDT";
+        document.getElementById("c3BtcSpotSub").textContent = paper.btc_spot
+          ? `Entrada $${Math.round(paper.btc_spot.entry_price).toLocaleString("en-US")} (${fmtPct(paper.btc_spot.pnl_pct, 1)})`
+          : "Se activa si BTC > SMA1200";
+        document.getElementById("c3Slots").textContent = `${paper.open_slots} / ${paper.max_slots}`;
+        document.getElementById("c3Updated").textContent = paper.updated_at || "Corre cada 4h";
+        const c3Ul = document.getElementById("c3FeedList");
+        const c3Items = paper.recent_actions || [];
+        c3Ul.innerHTML = c3Items.length
+          ? c3Items.map((it) => `<li class="feed-item">
+              <div class="feed-top"><span class="feed-date mono">${esc(it.bar_id)}</span><span class="feed-meta mono">BTC $${Math.round(it.btc_price).toLocaleString("en-US")} · ${fmtUsd(it.equity)}</span></div>
+              <ul class="feed-actions">${(it.actions || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+            </li>`).join("")
+          : `<li class="empty-state">Sin velas 4H registradas todavía.</li>`;
+      } else {
+        document.getElementById("c3Equity").textContent = fmtUsd(10000);
+        document.getElementById("c3Cash").textContent = fmtUsd(10000);
+        document.getElementById("c3FeedList").innerHTML = `<li class="empty-state">El bot papel C3 registrará su primera vela 4H en la siguiente ejecución.</li>`;
+      }
+
       const list = cr.majors || [];
       if (!selectedCrSym && list.length) selectedCrSym = list[0].symbol;
       tbody.innerHTML = list.map((c) => {
-        const bCls = c.status.includes("COMPRA") ? "ok" : c.status.includes("BLOQUEADO") ? "veto" : "watch";
+        const bCls = c.status.includes("COMPRA") ? "ok" : c.status.includes("SHORT") ? "trigger" : c.status.includes("PAUSA") ? "veto" : "watch";
         return `<tr class="clickable ${c.symbol === selectedCrSym ? "selected" : ""}" data-cr="${esc(c.symbol)}">
           <td><div class="sym-cell"><span class="sym-ticker mono">${esc(c.symbol)}</span><span class="sym-name">${esc(c.name)}</span></div></td>
           <td class="num mono">${fmtPx(c.price)}</td>
