@@ -284,7 +284,7 @@
             <path d="M11 3.5H14V6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h1 class="brand-title">MAQUINA <span class="brand-sub">US O5 + Cripto 4H</span></h1>
+        <h1 class="brand-title">MAQUINA <span class="brand-sub">La Máquina Total · Multi-Activo</span></h1>
       </div>
 
       <div class="topbar-controls">
@@ -294,9 +294,9 @@
         </span>
 
         <div class="nav-tabs" role="tablist" aria-label="Secciones del terminal">
-          <button class="nav-tab" role="tab" aria-selected="true" data-view="live">US en Vivo</button>
-          <button class="nav-tab" role="tab" aria-selected="false" data-view="crypto">Cripto 4H</button>
+          <button class="nav-tab" role="tab" aria-selected="true" data-view="live">Cerebro en Vivo</button>
           <button class="nav-tab" role="tab" aria-selected="false" data-view="arena">Liga en Vivo</button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-view="crypto">Cripto 4H</button>
           <button class="nav-tab" role="tab" aria-selected="false" data-view="validation">Validación</button>
           <button class="nav-tab" role="tab" aria-selected="false" data-view="rules">Cómo Opera</button>
         </div>
@@ -313,19 +313,19 @@
 
     <section class="ledger-strip" aria-label="Resumen operativo global">
       <div class="ledger-cell">
-        <div class="ledger-label">Patrimonio Bot US</div>
+        <div class="ledger-label">LA MÁQUINA TOTAL (1.0×)</div>
         <div class="ledger-val mono" id="kpiEquity">...</div>
         <div class="ledger-meta mono" id="kpiRet">Retorno 0.00%</div>
       </div>
       <div class="ledger-cell">
-        <div class="ledger-label">Efectivo Libre</div>
-        <div class="ledger-val mono" id="kpiCash">...</div>
-        <div class="ledger-meta mono" id="kpiBudget">Presupuesto</div>
+        <div class="ledger-label">Clima del Sistema</div>
+        <div class="ledger-val mono" id="kpiCash" style="font-size:15px;">...</div>
+        <div class="ledger-meta mono" id="kpiBudget">Enrutador activo</div>
       </div>
       <div class="ledger-cell">
-        <div class="ledger-label">Cupos US</div>
-        <div class="ledger-val mono" id="kpiSlots">0 / 4</div>
-        <div class="ledger-meta">25% por acción · tope 10d</div>
+        <div class="ledger-label">Jugadas Activas (Global)</div>
+        <div class="ledger-val mono" id="kpiSlots">0</div>
+        <div class="ledger-meta" id="kpiSlotsSub">Acciones + Oro/Bonos + Cripto</div>
       </div>
       <div class="ledger-cell">
         <div class="ledger-label">S&amp;P 500 (SPY)</div>
@@ -338,7 +338,7 @@
         <div class="ledger-meta" id="kpiVixNote">Actualizando</div>
       </div>
       <div class="ledger-cell">
-        <div class="ledger-label">Bitcoin 4H (C3 Papel)</div>
+        <div class="ledger-label">Bitcoin 4H (Filtro 200d)</div>
         <div class="ledger-val mono" id="kpiBtc">...</div>
         <div class="ledger-meta mono" id="kpiBtcState">Actualizando</div>
       </div>
@@ -366,25 +366,38 @@
       </div>
     </section>
 
-    <!-- VIEW 1: US LIVE -->
+    <!-- VIEW 1: CEREBRO EN VIVO (SISTEMA UNIFICADO MULTI-ACTIVO) -->
     <main id="view-live">
-      <section class="charts-row" aria-label="Gráficos en vivo">
+      <section class="panel" style="margin-top:20px;" aria-label="Diagnóstico del Cerebro y Reparto de Capital">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Qué Entiende el Sistema HOY · Reparto Dinámico de Capital</h2>
+            <div class="panel-sub" id="liveBrainSummary">Analizando tendencia US, volatilidad y régimen de Bitcoin para mover el capital...</div>
+          </div>
+          <span class="badge watch" id="liveBrainBadge">Cargando</span>
+        </div>
+        <div id="liveAllocStrip" style="display:flex; width:100%; height:14px; border-radius:8px; overflow:hidden; margin:10px 0 10px; background:rgba(148,163,184,0.14);"></div>
+        <div id="liveAllocLegend" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;"></div>
+        <div class="climate-bar" style="margin:0;" id="liveMastersGrid"></div>
+      </section>
+
+      <section class="charts-row" style="margin-top:20px;" aria-label="Gráficos del Sistema y Termómetros de Mercado">
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Curva del Bot US</h2>
+            <h2 class="panel-title">Curva de LA MÁQUINA TOTAL</h2>
             <span class="panel-sub mono" id="curveEnd">0.00%</span>
           </div>
           <div class="chart-box">
-            <svg class="chart-svg" id="liveCurveSvg" viewBox="0 0 380 156" role="img" aria-label="Curva de patrimonio del bot"></svg>
-            <div class="chart-caption mono"><span id="curveStart">Inicio</span><span>Base 100%</span></div>
+            <svg class="chart-svg" id="liveCurveSvg" viewBox="0 0 380 156" role="img" aria-label="Curva de patrimonio del sistema"></svg>
+            <div class="chart-caption mono"><span id="curveStart">Inicio</span><span>Base $10,000</span></div>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">SPY (45 sesiones)</h2>
+            <h2 class="panel-title">Termómetro Bolsa US · SPY (45d)</h2>
             <span class="legend-inline">
-              <span><i class="leg-dot" style="background:var(--accent)"></i>Cierre</span>
+              <span><i class="leg-dot" style="background:var(--accent)"></i>SPY</span>
               <span><i class="leg-dot" style="background:var(--warn)"></i>SMA10</span>
             </span>
           </div>
@@ -396,84 +409,75 @@
 
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Índice VIX (45 sesiones)</h2>
-            <span class="panel-sub mono">Zona activa ≥ 20</span>
+            <h2 class="panel-title">Termómetro Cripto · BTC vs SMA(200d)</h2>
+            <span class="legend-inline">
+              <span><i class="leg-dot" style="background:#38bdf8"></i>BTC</span>
+              <span><i class="leg-dot" style="background:#eab308"></i>SMA200</span>
+            </span>
           </div>
           <div class="chart-box">
-            <svg class="chart-svg" id="vixChartSvg" viewBox="0 0 380 156" role="img" aria-label="Gráfico diario de VIX"></svg>
-            <div class="chart-caption mono"><span id="vixChartHover">Pasa el cursor para inspeccionar</span><span>Línea 20.0</span></div>
+            <svg class="chart-svg" id="liveBtcChartSvg" viewBox="0 0 380 156" role="img" aria-label="Gráfico de Bitcoin vs SMA200"></svg>
+            <div class="chart-caption mono"><span id="liveBtcHover">Pasa el cursor para inspeccionar</span><span>60d (4H)</span></div>
           </div>
         </div>
       </section>
 
-      <div class="desk">
+      <div class="desk" style="margin-top:20px;">
         <div>
           <section class="panel">
             <div class="panel-head">
               <div>
-                <h2 class="panel-title">Posiciones Abiertas del Bot US</h2>
-                <div class="panel-sub">Solo cupos abiertos por O5 (salida en SMA10, 10d o SEC 8-K de crisis)</div>
+                <h2 class="panel-title">Operaciones y Posiciones Activas del Sistema</h2>
+                <div class="panel-sub">Resumen en tiempo real de todo lo que el sistema SÍ tiene abierto ahora mismo (Acciones + Oro/Bonos + Cripto)</div>
               </div>
             </div>
             <div id="positionsContainer"></div>
           </section>
 
-          <section class="panel">
+          <section class="panel" style="margin-top:20px;">
             <div class="panel-head">
               <div>
-                <h2 class="panel-title">Radar de Pánico Top-100</h2>
-                <div class="panel-sub">Haz clic en cualquier fila para abrir su gráfico de 35 días vs objetivo SMA(10)</div>
-              </div>
-              <div class="filter-group" role="group" aria-label="Filtro radar US">
-                <button class="pill-btn active" data-radar="all" type="button">Top 12</button>
-                <button class="pill-btn" data-radar="zone" type="button">En pánico</button>
+                <h2 class="panel-title">Estado de Cada Especialista Multi-Activo</h2>
+                <div class="panel-sub">Qué motores están encendidos, cuáles están apagados por clima y cuál fue su última decisión</div>
               </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Acción</th>
-                    <th class="num">Precio</th>
-                    <th class="num">10d</th>
-                    <th class="num">RSI(2)</th>
-                    <th class="num">Tendencia 20d</th>
-                    <th>Estado</th>
+                    <th>Especialista</th>
+                    <th>Mercado</th>
+                    <th class="num">Patrimonio</th>
+                    <th class="num">Retorno</th>
+                    <th>Decisión actual</th>
                   </tr>
                 </thead>
-                <tbody id="radarBody"></tbody>
+                <tbody id="liveSpecsBody"></tbody>
               </table>
             </div>
           </section>
         </div>
 
         <div>
-          <section class="panel" id="usInspectorPanel">
-            <div class="panel-head">
-              <div>
-                <h2 class="panel-title" id="usInspTitle">Inspector Gráfico</h2>
-                <div class="panel-sub" id="usInspSub">Cierre diario vs SMA(10) de cobro</div>
-              </div>
-              <span class="legend-inline">
-                <span><i class="leg-dot" style="background:var(--accent)"></i>Precio</span>
-                <span><i class="leg-dot" style="background:var(--pos)"></i>SMA10</span>
-              </span>
-            </div>
-            <div class="inspector-meta mono" id="usInspMeta"></div>
-            <div class="chart-box">
-              <svg class="chart-svg tall" id="usInspSvg" viewBox="0 0 420 220" role="img" aria-label="Gráfico detallado de acción seleccionada"></svg>
-              <div class="chart-caption mono">
-                <span id="usInspHover">Pasa el cursor sobre la curva</span>
-                <span>35 sesiones</span>
-              </div>
-            </div>
-          </section>
-
           <section class="panel">
             <div class="panel-head">
               <div>
-                <h2 class="panel-title">Bitácora Diaria</h2>
-                <div class="panel-sub">Ejecuciones automáticas registradas a las 15:50 ET</div>
+                <h2 class="panel-title">Termómetro de Miedo · VIX (45 sesiones)</h2>
+                <div class="panel-sub">Por encima de 20 suele disparar pánicos en acciones US (O5)</div>
+              </div>
+              <span class="panel-sub mono">Línea 20.0</span>
+            </div>
+            <div class="chart-box">
+              <svg class="chart-svg" id="vixChartSvg" viewBox="0 0 380 156" role="img" aria-label="Gráfico diario de VIX"></svg>
+              <div class="chart-caption mono"><span id="vixChartHover">Pasa el cursor para inspeccionar</span><span>VIX diario</span></div>
+            </div>
+          </section>
+
+          <section class="panel" style="margin-top:20px;">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Bitácora de Decisiones del Sistema</h2>
+                <div class="panel-sub">Registro automático de cierres US (15:50 ET) y rondas Cripto 4H</div>
               </div>
             </div>
             <ul class="feed-list" id="feedList"></ul>
@@ -870,16 +874,37 @@
 
     function renderKpis(d) {
       document.getElementById("statusDot").classList.toggle("dry", d.mode === "DRY-RUN");
-      document.getElementById("statusText").textContent = `${d.mode} · ${d.updated_at}`;
+      const upd = d.crypto_updated_at || d.updated_at;
+      document.getElementById("statusText").textContent = `EN VIVO (PAPEL) · ${upd}`;
 
-      document.getElementById("kpiEquity").textContent = fmtUsd(d.bot_equity);
+      const dt = d.director_total || null;
+      const mt = dt && dt.maquina_total ? dt.maquina_total : null;
+      const eqShow = mt ? mt.equity : d.bot_equity;
+      const retShow = mt ? mt.ret_pct : d.bot_ret_pct;
+
+      document.getElementById("kpiEquity").textContent = fmtUsd(eqShow);
       const retEl = document.getElementById("kpiRet");
-      retEl.textContent = `Retorno ${fmtPct(d.bot_ret_pct, 2)}`;
-      retEl.className = "ledger-meta mono " + (d.bot_ret_pct > 0 ? "pos" : d.bot_ret_pct < 0 ? "neg" : "");
+      retEl.textContent = `Retorno ${fmtPct(retShow, 2)}`;
+      retEl.className = "ledger-meta mono " + (retShow > 0 ? "pos" : retShow < 0 ? "neg" : "");
 
-      document.getElementById("kpiCash").textContent = fmtUsd(d.bot_cash);
-      document.getElementById("kpiBudget").textContent = `Presupuesto ${fmtUsd(d.budget_usd)}`;
-      document.getElementById("kpiSlots").textContent = `${d.open_slots} / ${d.max_slots}`;
+      const ckey = dt && dt.regime ? dt.regime.climate_key : "ACTUALIZANDO";
+      document.getElementById("kpiCash").textContent = ckey.replace("+", " · ");
+      document.getElementById("kpiBudget").textContent = dt && dt.regime && dt.regime.crypto_bull ? "Cripto Alcista · Spot ON" : "Cripto Bajista · Short BTC ON";
+
+      // Count total active live positions across US, Crypto, Arena and Director specialists
+      const ar = d.arena || {};
+      let activeCount = 0;
+      (ar.us || []).forEach(r => { if (r.open_slots > 0) activeCount += r.open_slots; });
+      (ar.crypto || []).forEach(r => { if (r.open_slots > 0) activeCount += r.open_slots; });
+      if (dt && dt.specialists) {
+        dt.specialists.forEach(sp => {
+          const la = (sp.last_action || "").toUpperCase();
+          if (la.includes("ABRE") || la.includes("SHORT BTC") || la.includes("LARGO:") || la.includes("MANTENIENDO") || la.includes("BREAKOUT ")) {
+            activeCount += 1;
+          }
+        });
+      }
+      document.getElementById("kpiSlots").textContent = `${activeCount} activas`;
 
       document.getElementById("kpiSpy").textContent = `$${Number(d.market.spy_close).toFixed(2)}`;
       const s1 = document.getElementById("kpiSpy1d");
@@ -894,7 +919,7 @@
       if (cr.available) {
         document.getElementById("kpiBtc").textContent = "$" + Math.round(cr.btc_price).toLocaleString("en-US");
         const bs = document.getElementById("kpiBtcState");
-        bs.textContent = cr.regime_active ? `ALCISTA (${fmtPct(cr.btc_vs_sma, 1)})` : `BAJISTA · USDT (${fmtPct(cr.btc_vs_sma, 1)})`;
+        bs.textContent = cr.regime_active ? `ALCISTA (${fmtPct(cr.btc_vs_sma, 1)})` : `BAJISTA (${fmtPct(cr.btc_vs_sma, 1)})`;
         bs.className = "ledger-meta mono " + (cr.regime_active ? "pos" : "warn");
       } else {
         document.getElementById("kpiBtc").textContent = "N/D";
@@ -902,6 +927,70 @@
       }
 
       renderClimate(d);
+      renderLiveBrain(d);
+    }
+
+    function renderLiveBrain(d) {
+      const dt = d.director_total || null;
+      const badge = document.getElementById("liveBrainBadge");
+      const sum = document.getElementById("liveBrainSummary");
+      const strip = document.getElementById("liveAllocStrip");
+      const leg = document.getElementById("liveAllocLegend");
+      const mGrid = document.getElementById("liveMastersGrid");
+      const sBody = document.getElementById("liveSpecsBody");
+      if (!dt || !mGrid) return;
+
+      const reg = dt.regime || {};
+      const ckey = reg.climate_key || "US_TURB+CR_BEAR";
+      badge.textContent = ckey.replace("+", " · ");
+      badge.className = "badge " + (ckey.includes("BEAR") ? "trigger" : "ok");
+
+      const usDesc = reg.us_calm ? "Bolsa US en calma alcista" : `Bolsa US en turbulencia (SPY $${reg.spy_close || "—"}, vol ${reg.spy_vol20_pct || "—"}%)`;
+      const crDesc = reg.crypto_bull ? "Bitcoin en tendencia alcista (> SMA200)" : `Bitcoin en tendencia bajista ($${reg.btc_close ? Math.round(reg.btc_close).toLocaleString("en-US") : "—"} < SMA200)`;
+      const decDesc = reg.crypto_bull
+        ? "Enciende Cripto Spot Bull + Breakout 4H y complementa con Acciones US + Oro/ETFs."
+        : "Apaga compras Spot Cripto (0%), enciende Short BTC (C5), carga Acciones US Pánico (O5) y activa Macro Oro/Bonos (M2).";
+      sum.textContent = `${usDesc} + ${crDesc} → ${decDesc}`;
+
+      const colors = { o5: "#38bdf8", cr_c5: "#f43f5e", macro_m2: "#f59e0b", cr_brk3: "#a78bfa", cr_k3: "#22c55e", etf_mr: "#14b8a6", cash_carry: "#64748b" };
+      const alloc = (dt.maquina_total && dt.maquina_total.allocation) || [];
+      strip.innerHTML = alloc.map(a =>
+        `<div title="${esc(a.label)}: ${a.weight_pct}%" style="width:${a.weight_pct}%;background:${colors[a.id] || '#38bdf8'};height:100%;"></div>`
+      ).join("");
+      leg.innerHTML = alloc.map(a =>
+        `<span class="badge watch" style="padding:5px 10px;border-color:${colors[a.id] || 'var(--border)'};"><i class="leg-dot" style="background:${colors[a.id] || '#38bdf8'};margin-right:6px;"></i>${esc(a.label)}: <strong>${a.weight_pct}%</strong> (${fmtUsd(a.usd)})</span>`
+      ).join("") + (!reg.crypto_bull ? `<span class="badge veto" style="padding:5px 10px;">Cripto Spot Bull (K3): <strong>0% · APAGADO</strong></span>` : "");
+
+      const cards = [
+        { obj: dt.maquina_total, note: "Base 0% margen · 5 años: +33.9%/a · DD -9.0% · Calmar 3.79" },
+        { obj: dt.maquina_total_15x, note: "Pool 1.5× (6.5% int.) · 5 años: +48.6%/a · DD -13.5% · Calmar 3.60" },
+        { obj: dt.modo_fondeo, note: "Prop-Firm DD < 7% · 5 años: +22.7%/a · 78% meses en verde" },
+      ].filter(c => c.obj);
+      mGrid.innerHTML = cards.map(({ obj, note }) => {
+        const rCls = obj.ret_pct > 0 ? "pos" : obj.ret_pct < 0 ? "neg" : "";
+        return `<div class="climate-card">
+          <div class="climate-head">
+            <span class="climate-title">${esc(obj.name)}</span>
+            <span class="badge ${obj.ret_pct >= 0 ? "ok" : "watch"}">${fmtPct(obj.ret_pct, 2)}</span>
+          </div>
+          <div class="climate-desc mono ${rCls}" style="font-size:19px;font-weight:700;">${fmtUsd(obj.equity)}</div>
+          <div class="climate-action">${esc(obj.last_action || "")}<br><span style="opacity:.75">${esc(note)}</span></div>
+        </div>`;
+      }).join("");
+
+      const specs = dt.specialists || [];
+      if (sBody) {
+        sBody.innerHTML = specs.map(sp => {
+          const rCls = sp.ret_pct > 0 ? "pos" : sp.ret_pct < 0 ? "neg" : "";
+          return `<tr>
+            <td><div class="sym-cell"><span class="sym-ticker">${esc(sp.name)}</span></div></td>
+            <td><span class="badge watch">${esc(sp.asset_class)}</span></td>
+            <td class="num mono">${fmtUsd(sp.equity)}</td>
+            <td class="num mono ${rCls}">${fmtPct(sp.ret_pct, 2)}</td>
+            <td style="font-size:12px; color:var(--ink-muted); max-width:340px;">${esc(sp.last_action)}</td>
+          </tr>`;
+        }).join("");
+      }
     }
 
     function renderClimate(d) {
@@ -948,15 +1037,18 @@
     }
 
     function renderTopCharts(d) {
-      const curvePts = (d.equity_curve || []).map((p) => ({ t: p.date.slice(5), c: Number(p.equity) }));
+      const mt = d.director_total && d.director_total.maquina_total ? d.director_total.maquina_total : null;
+      const rawCurve = (mt && mt.equity_curve && mt.equity_curve.length) ? mt.equity_curve : (d.equity_curve || []);
+      const retShow = mt ? mt.ret_pct : d.bot_ret_pct;
+      const curvePts = rawCurve.map((p) => ({ t: p.date.slice(5), c: Number(p.equity) }));
       drawInteractiveLineChart(document.getElementById("liveCurveSvg"), curvePts, {
-        color: d.bot_ret_pct >= 0 ? "#22c55e" : "#ef4444",
+        color: retShow >= 0 ? "#22c55e" : "#ef4444",
         refLine: d.budget_usd,
         fmtY: (v) => hideUsd ? `${((v / d.budget_usd - 1) * 100).toFixed(1)}%` : `$${Math.round(v).toLocaleString("en-US")}`,
       });
       if (curvePts.length) {
-        document.getElementById("curveStart").textContent = `Inicio ${d.equity_curve[0].date}`;
-        document.getElementById("curveEnd").textContent = `${curvePts.length} ses. · ${fmtPct(d.bot_ret_pct, 2)}`;
+        document.getElementById("curveStart").textContent = `Inicio ${rawCurve[0].date}`;
+        document.getElementById("curveEnd").textContent = `${curvePts.length} ptos · ${fmtPct(retShow, 2)}`;
       }
       drawInteractiveLineChart(document.getElementById("spyChartSvg"), d.market.spy_series || [], {
         color: "#38bdf8", key2: "s", color2: "#eab308", label2: "SMA10",
@@ -965,33 +1057,75 @@
       drawInteractiveLineChart(document.getElementById("vixChartSvg"), d.market.vix_series || [], {
         color: "#ef4444", refLine: 20.0, hoverElId: "vixChartHover", fmtY: (v) => v.toFixed(1),
       });
+      const liveBtcEl = document.getElementById("liveBtcChartSvg");
+      if (liveBtcEl && d.crypto && d.crypto.btc_series) {
+        drawInteractiveLineChart(liveBtcEl, d.crypto.btc_series, {
+          color: "#38bdf8", key2: "sma", color2: "#eab308", label2: "SMA200",
+          hoverElId: "liveBtcHover", fmtY: (v) => `$${Math.round(v).toLocaleString("en-US")}`,
+        });
+      }
     }
 
     function renderPositions(d) {
       const box = document.getElementById("positionsContainer");
-      if (!d.positions || !d.positions.length) {
-        box.innerHTML = `<div class="empty-state"><strong>0 de ${d.max_slots} cupos activos.</strong> El capital está 100% en efectivo esperando la próxima líder del Top-100 con caída ≤ −10% en 10d y RSI(2) &lt; 20 sin 8-K reciente de resultados.</div>`;
+      const liveMoves = [];
+
+      // 1. Especialistas de La Maquina Total con posicion/jugada activa
+      const dt = d.director_total || {};
+      (dt.specialists || []).forEach(sp => {
+        const la = sp.last_action || "";
+        const up = la.toUpperCase();
+        if (up.includes("ABRE") || up.includes("SHORT BTC") || up.includes("LARGO:") || up.includes("MANTENIENDO") || up.includes("BREAKOUT ") || up.includes("COMPRA ")) {
+          liveMoves.push({
+            motor: sp.name, market: sp.asset_class,
+            equity: sp.equity, ret_pct: sp.ret_pct, detail: la,
+            tone: up.includes("SHORT") ? "trigger" : "ok",
+          });
+        }
+      });
+
+      // 2. Posiciones abiertas de la Liga US & Cripto
+      const ar = d.arena || {};
+      (ar.us || []).forEach(r => {
+        if (r.open_slots > 0) {
+          liveMoves.push({
+            motor: r.name, market: "Acciones US",
+            equity: r.equity, ret_pct: r.ret_pct,
+            detail: `${(r.active_symbols || []).join(", ")} · ${r.last_action}`, tone: "ok",
+          });
+        }
+      });
+      (ar.crypto || []).forEach(r => {
+        if (r.open_slots > 0) {
+          liveMoves.push({
+            motor: r.name, market: "Cripto 4H",
+            equity: r.equity, ret_pct: r.ret_pct,
+            detail: `${(r.active_symbols || []).join(", ")} · ${r.last_action}`, tone: "ok",
+          });
+        }
+      });
+
+      if (!liveMoves.length) {
+        box.innerHTML = `<div class="empty-state"><strong>Sin posiciones abiertas ahora mismo.</strong> El sistema mantiene el capital protegido esperando señal limpia.</div>`;
         return;
       }
-      const rows = d.positions.map((p) => {
-        const cls = p.pnl_pct >= 0 ? "pos" : "neg";
-        return `<tr>
-          <td><div class="sym-cell"><span class="sym-ticker mono">${esc(p.symbol)}</span><span class="sym-name">Desde ${esc(p.opened_date)}</span></div></td>
-          <td class="num mono">$${p.entry_price.toFixed(2)}</td>
-          <td class="num mono">$${p.current_price.toFixed(2)}</td>
-          <td class="num mono ${cls}">${fmtPct(p.pnl_pct, 1)} ${hideUsd ? "" : `(${p.pnl_usd >= 0 ? "+" : ""}$${p.pnl_usd.toFixed(0)})`}</td>
-          <td class="num mono">${p.dist_sma10 != null ? fmtPct(p.dist_sma10, 1) : "N/D"}</td>
-          <td class="num mono">${p.days_held}/${p.max_days}d</td>
-        </tr>`;
-      }).join("");
       box.innerHTML = `<div class="table-wrap"><table>
-        <thead><tr><th>Acción</th><th class="num">Entrada</th><th class="num">Actual</th><th class="num">PnL</th><th class="num">vs SMA10</th><th class="num">Días</th></tr></thead>
-        <tbody>${rows}</tbody>
+        <thead><tr><th>Motor activo</th><th>Mercado</th><th class="num">Patrimonio</th><th class="num">Retorno</th><th>Posición / Jugada viva</th></tr></thead>
+        <tbody>${liveMoves.map(m => {
+          const cls = m.ret_pct > 0 ? "pos" : m.ret_pct < 0 ? "neg" : "";
+          return `<tr>
+            <td><strong>${esc(m.motor)}</strong></td>
+            <td><span class="badge ${m.tone}">${esc(m.market)}</span></td>
+            <td class="num mono">${fmtUsd(m.equity)}</td>
+            <td class="num mono ${cls}">${fmtPct(m.ret_pct, 2)}</td>
+            <td style="font-size:12px;color:var(--ink-muted);">${esc(m.detail)}</td>
+          </tr>`;
+        }).join("")}</tbody>
       </table></div>`;
     }
 
     function renderUsInspector(item) {
-      if (!item) return;
+      if (!item || !document.getElementById("usInspTitle")) return;
       selectedUsSym = item.symbol;
       document.getElementById("usInspTitle").textContent = `${item.symbol} · ${item.name || item.sector}`;
       document.getElementById("usInspSub").textContent = `${item.sector} · Estado: ${item.status}`;
@@ -1011,6 +1145,7 @@
 
     function renderRadar(d) {
       const tbody = document.getElementById("radarBody");
+      if (!tbody) return;
       const list = (d.radar || []).filter((r) => radarFilter === "all" || r.in_zone);
       if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Ninguna líder del Top-100 cumple hoy el gatillo simultáneo (caída ≤ −10% y RSI &lt; 20).</td></tr>`;
@@ -1136,12 +1271,38 @@
 
     function renderFeed(d) {
       const ul = document.getElementById("feedList");
-      const items = d.daily_feed || [];
-      if (!items.length) { ul.innerHTML = `<li class="empty-state">Sin ejecuciones registradas todavía.</li>`; return; }
-      ul.innerHTML = items.slice(0, 8).map((day) => {
-        const acts = (day.actions || []).map((a) => `<li>${esc(a)}</li>`).join("");
+      const entries = [];
+      const dt = d.director_total || null;
+      if (dt && dt.regime && dt.maquina_total) {
+        const spActs = (dt.specialists || [])
+          .filter(s => s.last_action && !s.last_action.startsWith("Iniciando"))
+          .map(s => `${s.name.split("·")[0].trim()}: ${s.last_action}`);
+        entries.push({
+          head: `${dt.regime.updated_at || "Hoy"} · CEREBRO MULTI-ACTIVO`,
+          meta: (dt.regime.climate_key || "").replace("+", " · "),
+          actions: [dt.maquina_total.last_action, ...spActs].filter(Boolean),
+        });
+      }
+      const cActs = ((d.crypto || {}).paper || {}).recent_actions || [];
+      cActs.slice(0, 3).forEach(r => {
+        entries.push({
+          head: `${r.bar_id} · CRIPTO 4H`,
+          meta: `BTC $${Math.round(r.btc_price || 0).toLocaleString("en-US")}`,
+          actions: r.actions || [],
+        });
+      });
+      (d.daily_feed || []).slice(0, 4).forEach(day => {
+        entries.push({
+          head: `${day.date} · BOLSA US (${day.mode})`,
+          meta: `VIX ${Number(day.vix).toFixed(1)} · ${day.open_slots}/4`,
+          actions: day.actions || [],
+        });
+      });
+      if (!entries.length) { ul.innerHTML = `<li class="empty-state">Sin ejecuciones registradas todavía.</li>`; return; }
+      ul.innerHTML = entries.slice(0, 7).map((it) => {
+        const acts = (it.actions || []).map((a) => `<li>${esc(a)}</li>`).join("");
         return `<li class="feed-item">
-          <div class="feed-top"><span class="feed-date mono">${esc(day.date)} · ${esc(day.mode)}</span><span class="feed-meta mono">VIX ${Number(day.vix).toFixed(1)} · ${day.open_slots}/4</span></div>
+          <div class="feed-top"><span class="feed-date mono">${esc(it.head)}</span><span class="feed-meta mono">${esc(it.meta)}</span></div>
           <ul class="feed-actions">${acts}</ul>
         </li>`;
       }).join("");
