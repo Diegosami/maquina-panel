@@ -2736,12 +2736,12 @@
   ],
   "crypto": {
     "available": true,
-    "btc_price": 46618.96,
-    "btc_sma1200": 68903.26,
-    "btc_sma120": 48402.69,
-    "btc_vs_sma": -0.3234,
+    "btc_price": 46703.67,
+    "btc_sma1200": 68903.33,
+    "btc_sma120": 48403.4,
+    "btc_vs_sma": -0.3222,
     "btc_1y_high": 97924.49,
-    "btc_dd_1y": -0.5239,
+    "btc_dd_1y": -0.5231,
     "regime_active": false,
     "btc_series": [
       {
@@ -3200,11 +3200,11 @@
         "symbol": "AVAX",
         "pair": "AVAXUSDT",
         "name": "Avalanche",
-        "price": 6.01,
-        "ret40h": -0.0261,
-        "rsi2": 40.8,
+        "price": 6.02,
+        "ret40h": -0.0259,
+        "rsi2": 41.2,
         "sma10": 6.07,
-        "dist_sma10": -0.009,
+        "dist_sma10": -0.0088,
         "atr20": 0.05,
         "donch_hi150": 6.81,
         "donch_lo150": 5.15,
@@ -3361,178 +3361,8 @@
           },
           {
             "t": "12-20 20h",
-            "c": 6.015,
-            "s": 6.0694
-          }
-        ]
-      },
-      {
-        "symbol": "ETH",
-        "pair": "ETHUSDT",
-        "name": "Ethereum",
-        "price": 1545.16,
-        "ret40h": -0.0195,
-        "rsi2": 42.5,
-        "sma10": 1552.06,
-        "dist_sma10": -0.0044,
-        "atr20": 17.61,
-        "donch_hi150": 1735.44,
-        "donch_lo150": 1288.06,
-        "donch_hi60": 1575.89,
-        "donch_lo60": 1315.1,
-        "in_zone": false,
-        "bear_short_zone": false,
-        "status": "VIGILANCIA",
-        "series": [
-          {
-            "t": "12-16 00h",
-            "c": 1402.92,
-            "s": 1400.188
-          },
-          {
-            "t": "12-16 04h",
-            "c": 1395.45,
-            "s": 1393.836
-          },
-          {
-            "t": "12-16 08h",
-            "c": 1375.75,
-            "s": 1386.67
-          },
-          {
-            "t": "12-16 12h",
-            "c": 1315.1,
-            "s": 1379.72
-          },
-          {
-            "t": "12-16 16h",
-            "c": 1352.19,
-            "s": 1376.827
-          },
-          {
-            "t": "12-16 20h",
-            "c": 1360.46,
-            "s": 1376.356
-          },
-          {
-            "t": "12-17 00h",
-            "c": 1397.23,
-            "s": 1377.372
-          },
-          {
-            "t": "12-17 04h",
-            "c": 1407.22,
-            "s": 1379.572
-          },
-          {
-            "t": "12-17 08h",
-            "c": 1434.62,
-            "s": 1382.218
-          },
-          {
-            "t": "12-17 12h",
-            "c": 1466.84,
-            "s": 1390.778
-          },
-          {
-            "t": "12-17 16h",
-            "c": 1488.8,
-            "s": 1399.366
-          },
-          {
-            "t": "12-17 20h",
-            "c": 1437.69,
-            "s": 1403.59
-          },
-          {
-            "t": "12-18 00h",
-            "c": 1428.54,
-            "s": 1408.869
-          },
-          {
-            "t": "12-18 04h",
-            "c": 1431.72,
-            "s": 1420.531
-          },
-          {
-            "t": "12-18 08h",
-            "c": 1440.3,
-            "s": 1429.342
-          },
-          {
-            "t": "12-18 12h",
-            "c": 1497.22,
-            "s": 1443.018
-          },
-          {
-            "t": "12-18 16h",
-            "c": 1499.71,
-            "s": 1453.266
-          },
-          {
-            "t": "12-18 20h",
-            "c": 1515.79,
-            "s": 1464.123
-          },
-          {
-            "t": "12-19 00h",
-            "c": 1558.38,
-            "s": 1476.499
-          },
-          {
-            "t": "12-19 04h",
-            "c": 1575.89,
-            "s": 1487.404
-          },
-          {
-            "t": "12-19 08h",
-            "c": 1563.39,
-            "s": 1494.863
-          },
-          {
-            "t": "12-19 12h",
-            "c": 1563.56,
-            "s": 1507.45
-          },
-          {
-            "t": "12-19 16h",
-            "c": 1543.99,
-            "s": 1518.995
-          },
-          {
-            "t": "12-19 20h",
-            "c": 1564.01,
-            "s": 1532.224
-          },
-          {
-            "t": "12-20 00h",
-            "c": 1547.91,
-            "s": 1542.985
-          },
-          {
-            "t": "12-20 04h",
-            "c": 1550.98,
-            "s": 1548.361
-          },
-          {
-            "t": "12-20 08h",
-            "c": 1552.39,
-            "s": 1553.629
-          },
-          {
-            "t": "12-20 12h",
-            "c": 1533.93,
-            "s": 1555.443
-          },
-          {
-            "t": "12-20 16h",
-            "c": 1555.23,
-            "s": 1555.128
-          },
-          {
-            "t": "12-20 20h",
-            "c": 1545.16,
-            "s": 1552.055
+            "c": 6.016,
+            "s": 6.0695
           }
         ]
       },
@@ -3540,11 +3370,11 @@
         "symbol": "XRP",
         "pair": "XRPUSDT",
         "name": "XRP",
-        "price": 0.7845,
-        "ret40h": -0.0178,
-        "rsi2": 44.5,
-        "sma10": 0.7885,
-        "dist_sma10": -0.005,
+        "price": 0.7843,
+        "ret40h": -0.018,
+        "rsi2": 43.5,
+        "sma10": 0.7884,
+        "dist_sma10": -0.0053,
         "atr20": 0.0061,
         "donch_hi150": 0.9786,
         "donch_lo150": 0.71,
@@ -3701,8 +3531,178 @@
           },
           {
             "t": "12-20 20h",
-            "c": 0.7845,
-            "s": 0.7885
+            "c": 0.7843,
+            "s": 0.7884
+          }
+        ]
+      },
+      {
+        "symbol": "ETH",
+        "pair": "ETHUSDT",
+        "name": "Ethereum",
+        "price": 1549.53,
+        "ret40h": -0.0167,
+        "rsi2": 50.9,
+        "sma10": 1552.49,
+        "dist_sma10": -0.0019,
+        "atr20": 17.39,
+        "donch_hi150": 1735.44,
+        "donch_lo150": 1288.06,
+        "donch_hi60": 1575.89,
+        "donch_lo60": 1315.1,
+        "in_zone": false,
+        "bear_short_zone": false,
+        "status": "VIGILANCIA",
+        "series": [
+          {
+            "t": "12-16 00h",
+            "c": 1402.92,
+            "s": 1400.188
+          },
+          {
+            "t": "12-16 04h",
+            "c": 1395.45,
+            "s": 1393.836
+          },
+          {
+            "t": "12-16 08h",
+            "c": 1375.75,
+            "s": 1386.67
+          },
+          {
+            "t": "12-16 12h",
+            "c": 1315.1,
+            "s": 1379.72
+          },
+          {
+            "t": "12-16 16h",
+            "c": 1352.19,
+            "s": 1376.827
+          },
+          {
+            "t": "12-16 20h",
+            "c": 1360.46,
+            "s": 1376.356
+          },
+          {
+            "t": "12-17 00h",
+            "c": 1397.23,
+            "s": 1377.372
+          },
+          {
+            "t": "12-17 04h",
+            "c": 1407.22,
+            "s": 1379.572
+          },
+          {
+            "t": "12-17 08h",
+            "c": 1434.62,
+            "s": 1382.218
+          },
+          {
+            "t": "12-17 12h",
+            "c": 1466.84,
+            "s": 1390.778
+          },
+          {
+            "t": "12-17 16h",
+            "c": 1488.8,
+            "s": 1399.366
+          },
+          {
+            "t": "12-17 20h",
+            "c": 1437.69,
+            "s": 1403.59
+          },
+          {
+            "t": "12-18 00h",
+            "c": 1428.54,
+            "s": 1408.869
+          },
+          {
+            "t": "12-18 04h",
+            "c": 1431.72,
+            "s": 1420.531
+          },
+          {
+            "t": "12-18 08h",
+            "c": 1440.3,
+            "s": 1429.342
+          },
+          {
+            "t": "12-18 12h",
+            "c": 1497.22,
+            "s": 1443.018
+          },
+          {
+            "t": "12-18 16h",
+            "c": 1499.71,
+            "s": 1453.266
+          },
+          {
+            "t": "12-18 20h",
+            "c": 1515.79,
+            "s": 1464.123
+          },
+          {
+            "t": "12-19 00h",
+            "c": 1558.38,
+            "s": 1476.499
+          },
+          {
+            "t": "12-19 04h",
+            "c": 1575.89,
+            "s": 1487.404
+          },
+          {
+            "t": "12-19 08h",
+            "c": 1563.39,
+            "s": 1494.863
+          },
+          {
+            "t": "12-19 12h",
+            "c": 1563.56,
+            "s": 1507.45
+          },
+          {
+            "t": "12-19 16h",
+            "c": 1543.99,
+            "s": 1518.995
+          },
+          {
+            "t": "12-19 20h",
+            "c": 1564.01,
+            "s": 1532.224
+          },
+          {
+            "t": "12-20 00h",
+            "c": 1547.91,
+            "s": 1542.985
+          },
+          {
+            "t": "12-20 04h",
+            "c": 1550.98,
+            "s": 1548.361
+          },
+          {
+            "t": "12-20 08h",
+            "c": 1552.39,
+            "s": 1553.629
+          },
+          {
+            "t": "12-20 12h",
+            "c": 1533.93,
+            "s": 1555.443
+          },
+          {
+            "t": "12-20 16h",
+            "c": 1555.23,
+            "s": 1555.128
+          },
+          {
+            "t": "12-20 20h",
+            "c": 1549.53,
+            "s": 1552.492
           }
         ]
       },
@@ -3711,10 +3711,10 @@
         "pair": "DOGEUSDT",
         "name": "Dogecoin",
         "price": 0.0493,
-        "ret40h": -0.0134,
-        "rsi2": 32.7,
+        "ret40h": -0.014,
+        "rsi2": 31.4,
         "sma10": 0.0498,
-        "dist_sma10": -0.0094,
+        "dist_sma10": -0.01,
         "atr20": 0.0005,
         "donch_hi150": 0.0604,
         "donch_lo150": 0.0423,
@@ -3880,11 +3880,11 @@
         "symbol": "ADA",
         "pair": "ADAUSDT",
         "name": "Cardano",
-        "price": 0.1333,
-        "ret40h": -0.0133,
-        "rsi2": 60.3,
-        "sma10": 0.1331,
-        "dist_sma10": 0.0011,
+        "price": 0.1334,
+        "ret40h": -0.0126,
+        "rsi2": 64.5,
+        "sma10": 0.1332,
+        "dist_sma10": 0.0018,
         "atr20": 0.0012,
         "donch_hi150": 0.1533,
         "donch_lo150": 0.1165,
@@ -4041,8 +4041,8 @@
           },
           {
             "t": "12-20 20h",
-            "c": 0.1333,
-            "s": 0.1331
+            "c": 0.1334,
+            "s": 0.1332
           }
         ]
       },
@@ -4050,12 +4050,12 @@
         "symbol": "BTC",
         "pair": "BTCUSDT",
         "name": "Bitcoin",
-        "price": 46618.96,
-        "ret40h": -0.0133,
-        "rsi2": 44.7,
-        "sma10": 46792.08,
-        "dist_sma10": -0.0037,
-        "atr20": 336.29,
+        "price": 46703.67,
+        "ret40h": -0.0115,
+        "rsi2": 52.6,
+        "sma10": 46800.55,
+        "dist_sma10": -0.0021,
+        "atr20": 332.05,
         "donch_hi150": 61673.45,
         "donch_lo150": 42266.05,
         "donch_hi60": 48656.86,
@@ -4211,8 +4211,8 @@
           },
           {
             "t": "12-20 20h",
-            "c": 46618.96,
-            "s": 46792.079
+            "c": 46703.67,
+            "s": 46800.55
           }
         ]
       },
@@ -4391,10 +4391,10 @@
         "pair": "LINKUSDT",
         "name": "Chainlink",
         "price": 7.95,
-        "ret40h": -0.0035,
-        "rsi2": 71.3,
+        "ret40h": -0.003,
+        "rsi2": 76.4,
         "sma10": 7.92,
-        "dist_sma10": 0.0036,
+        "dist_sma10": 0.0041,
         "atr20": 0.07,
         "donch_hi150": 9.6,
         "donch_lo150": 6.76,
@@ -4551,8 +4551,8 @@
           },
           {
             "t": "12-20 20h",
-            "c": 7.948,
-            "s": 7.9192
+            "c": 7.952,
+            "s": 7.9196
           }
         ]
       },
@@ -4560,12 +4560,12 @@
         "symbol": "SOL",
         "pair": "SOLUSDT",
         "name": "Solana",
-        "price": 60.09,
-        "ret40h": -0.0015,
-        "rsi2": 47.6,
-        "sma10": 60.05,
-        "dist_sma10": 0.0007,
-        "atr20": 0.57,
+        "price": 60.16,
+        "ret40h": -0.0003,
+        "rsi2": 55.8,
+        "sma10": 60.06,
+        "dist_sma10": 0.0017,
+        "atr20": 0.56,
         "donch_hi150": 73.93,
         "donch_lo150": 53.67,
         "donch_hi60": 60.52,
@@ -4721,8 +4721,8 @@
           },
           {
             "t": "12-20 20h",
-            "c": 60.09,
-            "s": 60.049
+            "c": 60.16,
+            "s": 60.056
           }
         ]
       },
@@ -4730,12 +4730,12 @@
         "symbol": "LTC",
         "pair": "LTCUSDT",
         "name": "Litecoin",
-        "price": 43.82,
-        "ret40h": 0.0153,
-        "rsi2": 60.9,
+        "price": 43.79,
+        "ret40h": 0.0146,
+        "rsi2": 58.4,
         "sma10": 43.37,
-        "dist_sma10": 0.0103,
-        "atr20": 0.39,
+        "dist_sma10": 0.0097,
+        "atr20": 0.4,
         "donch_hi150": 45.2,
         "donch_lo150": 31.43,
         "donch_hi60": 44.05,
@@ -4891,8 +4891,8 @@
           },
           {
             "t": "12-20 20h",
-            "c": 43.82,
-            "s": 43.373
+            "c": 43.79,
+            "s": 43.37
           }
         ]
       }
@@ -5052,9 +5052,9 @@
   "crash_radar": {
     "btc": {
       "asset": "Bitcoin (BTC)",
-      "price": 46618.96,
+      "price": 46703.67,
       "high_1y": 97924.49,
-      "dd_1y": -0.5239,
+      "dd_1y": -0.5231,
       "trigger_dd": -0.55,
       "active": true,
       "tone": "trigger",
@@ -5177,9 +5177,9 @@
         "role": "Retador C",
         "rule": "Compra escalonada en BTC (-45% / -55% / -65% desde máx 1 año) para 12–24m",
         "budget_usd": 10000.0,
-        "equity": 10043.54,
+        "equity": 10049.8,
         "cash_usd": 6596.6,
-        "ret_pct": 0.0044,
+        "ret_pct": 0.005,
         "open_slots": 1,
         "max_slots": 3,
         "active_symbols": [
@@ -5201,8 +5201,8 @@
           },
           {
             "date": "2026-12-20",
-            "equity": 10043.54,
-            "ret_pct": 0.0044
+            "equity": 10049.8,
+            "ret_pct": 0.005
           }
         ]
       },
@@ -5364,7 +5364,7 @@
     "dd_22_25": -0.205,
     "placebo_wins": "197/200 (98.5%)"
   },
-  "crypto_updated_at": "2026-12-20 15:57 ET",
+  "crypto_updated_at": "2026-12-20 16:06 ET",
   "director_total": {
     "regime": {
       "us_calm": false,
@@ -5373,12 +5373,15 @@
       "spy_close": 727.39,
       "spy_sma200": null,
       "spy_vol20_pct": 29.9,
-      "btc_close": 46618.96,
-      "btc_sma1200": 68903.26,
+      "btc_close": 46703.67,
+      "btc_sma1200": 68903.33,
       "updated_at": "2026-12-20 20:00 UTC"
     },
     "maquina_total": {
+      "id": "maquina_total",
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
+      "rule": "Cerebro unificado 1.0× (0% margen): rota dinámicamente entre Acciones US O5, Macro Oro/Bonos M2, MR-ETFs y Cripto Bidireccional según clima.",
+      "budget_usd": 10000.0,
       "equity": 10000.0,
       "ret_pct": 0.0,
       "switches": 0,
@@ -5387,24 +5390,28 @@
         {
           "id": "o5",
           "label": "Acciones US Pánico (O5)",
+          "side": "LONG",
           "weight_pct": 45.0,
           "usd": 4500.0
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
+          "side": "SHORT",
           "weight_pct": 25.0,
           "usd": 2500.0
         },
         {
           "id": "macro_m2",
           "label": "Macro Oro/Bonos/Índices (M2)",
+          "side": "LONG",
           "weight_pct": 20.0,
           "usd": 2000.0
         },
         {
           "id": "cr_brk3",
           "label": "Cripto Breakout 4H (BRK3)",
+          "side": "LONG",
           "weight_pct": 10.0,
           "usd": 1000.0
         }
@@ -5418,11 +5425,44 @@
       ]
     },
     "maquina_total_15x": {
+      "id": "maquina_total_15x",
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
+      "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
+      "budget_usd": 10000.0,
       "equity": 10000.0,
       "ret_pct": 0.0,
       "switches": 0,
       "last_action": "Inicializado en clima US_TURB+CR_BEAR (1.5×).",
+      "allocation": [
+        {
+          "id": "o5",
+          "label": "Acciones US Pánico (O5)",
+          "side": "LONG",
+          "weight_pct": 45.0,
+          "usd": 4500.0
+        },
+        {
+          "id": "cr_c5",
+          "label": "Cripto Bidir Short BTC (C5)",
+          "side": "SHORT",
+          "weight_pct": 25.0,
+          "usd": 2500.0
+        },
+        {
+          "id": "macro_m2",
+          "label": "Macro Oro/Bonos/Índices (M2)",
+          "side": "LONG",
+          "weight_pct": 20.0,
+          "usd": 2000.0
+        },
+        {
+          "id": "cr_brk3",
+          "label": "Cripto Breakout 4H (BRK3)",
+          "side": "LONG",
+          "weight_pct": 10.0,
+          "usd": 1000.0
+        }
+      ],
       "equity_curve": [
         {
           "date": "2026-12-20",
@@ -5432,11 +5472,44 @@
       ]
     },
     "modo_fondeo": {
+      "id": "modo_fondeo",
       "name": "Modo Fondeo / Prop-Firm (DD < 7%)",
+      "rule": "Perfil Prop-Firm (DD objetivo < 7%): incluye 20–25% en colchón T-Bills/Carry + MR-ETFs + Macro M2 para máxima estabilidad mensual.",
+      "budget_usd": 10000.0,
       "equity": 10000.0,
       "ret_pct": 0.0,
       "switches": 0,
       "last_action": "Inicializado en clima US_TURB+CR_BEAR (1.0×).",
+      "allocation": [
+        {
+          "id": "o5",
+          "label": "Acciones US Pánico (O5)",
+          "side": "LONG",
+          "weight_pct": 30.0,
+          "usd": 3000.0
+        },
+        {
+          "id": "macro_m2",
+          "label": "Macro Oro/Bonos/Índices (M2)",
+          "side": "LONG",
+          "weight_pct": 25.0,
+          "usd": 2500.0
+        },
+        {
+          "id": "cr_c5",
+          "label": "Cripto Bidir Short BTC (C5)",
+          "side": "SHORT",
+          "weight_pct": 25.0,
+          "usd": 2500.0
+        },
+        {
+          "id": "cash_carry",
+          "label": "Colchón T-Bills / Carry",
+          "side": "CASH",
+          "weight_pct": 20.0,
+          "usd": 2000.0
+        }
+      ],
       "equity_curve": [
         {
           "date": "2026-12-20",
@@ -5450,37 +5523,83 @@
         "id": "macro_m2",
         "name": "Macro M2 · Oro/Bonos/Índices",
         "asset_class": "Macro / Oro / Bonos",
+        "rule": "Tendencia multi-horizonte (3m/6m/12m) largo y corto sobre 9 ETFs: Oro (GLD), Bonos (TLT/IEF), Energía (XLE), Real Estate (VNQ) e Índices. Rebalanceo semanal.",
+        "budget_usd": 10000.0,
         "equity": 10000.0,
+        "cash_usd": 10000.0,
         "ret_pct": 0.0,
+        "closed_trades": 0,
         "last_key": null,
-        "last_action": "Iniciando especialista Macro M2."
+        "last_action": "Iniciando especialista Macro M2.",
+        "breakdown": [],
+        "equity_curve": []
       },
       {
         "id": "etf_mr",
         "name": "MR-ETFs · Reversión 6 ETFs/Oro",
         "asset_class": "ETFs / Oro / Bonos",
+        "rule": "Reversión corta en 6 ETFs líquidos (SPY, QQQ, IWM, EEM, GLD, TLT): compra si precio > SMA200 y RSI(2) < 15; sale en SMA(5) o 5 días.",
+        "budget_usd": 10000.0,
         "equity": 10000.0,
+        "cash_usd": 10000.0,
         "ret_pct": 0.0,
+        "closed_trades": 0,
         "last_key": null,
-        "last_action": "Iniciando especialista MR-ETFs."
+        "last_action": "Iniciando especialista MR-ETFs.",
+        "breakdown": [],
+        "equity_curve": []
       },
       {
         "id": "cr_c5",
         "name": "C5 · Cripto Bidir + Short BTC 50%",
         "asset_class": "Cripto 4H",
-        "equity": 9995.0,
-        "ret_pct": -0.0005,
+        "rule": "Bidireccional por tendencia de Bitcoin: en Alcista (> SMA200) mantiene 30% BTC Spot + pánicos -12%; en Bajista (< SMA200 y < SMA20d) abre 50% SHORT BTC.",
+        "budget_usd": 10000.0,
+        "equity": 9985.91,
+        "cash_usd": 4995.0,
+        "ret_pct": -0.0014,
+        "closed_trades": 0,
         "last_key": "2026-12-20 20:00 UTC",
-        "last_action": "ABRE SHORT BTC 50% $5,000 @46,619"
+        "last_action": "ABRE SHORT BTC 50% $5,000 @46,619",
+        "breakdown": [
+          {
+            "symbol": "BTC",
+            "side": "CORTO",
+            "pct": 50.0,
+            "usd": 4990.91,
+            "entry_price": 46618.96,
+            "price": 46703.67,
+            "pnl_pct": -0.0028
+          }
+        ],
+        "equity_curve": [
+          {
+            "date": "2026-12-20",
+            "equity": 9985.91,
+            "ret_pct": -0.0014
+          }
+        ]
       },
       {
         "id": "cr_brk3",
         "name": "BRK3 · Breakout 4H Bidir (25d/10d)",
         "asset_class": "Cripto 4H",
+        "rule": "Breakout Donchian 4H Bidireccional en 10 Majors: largo al romper máximo de 25 días, corto al romper mínimo de 25 días; salida canal 10d o stop 3×ATR.",
+        "budget_usd": 10000.0,
         "equity": 10000.0,
+        "cash_usd": 10000.0,
         "ret_pct": 0.0,
+        "closed_trades": 0,
         "last_key": "2026-12-20 20:00 UTC",
-        "last_action": "Sin ruptura de canal 25d en las 10 Majors: 100% USDT."
+        "last_action": "Sin ruptura de canal 25d en las 10 Majors: 100% USDT.",
+        "breakdown": [],
+        "equity_curve": [
+          {
+            "date": "2026-12-20",
+            "equity": 10000.0,
+            "ret_pct": 0.0
+          }
+        ]
       }
     ]
   }

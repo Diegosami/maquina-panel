@@ -272,6 +272,19 @@
       th, td { padding: 9px 8px; }
       .mini-svg { width: 68px; }
     }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 16, 0.72); backdrop-filter: blur(4px); z-index: 90; display: flex; justify-content: flex-end; }
+    .modal-backdrop.view-hidden { display: none; }
+    .drawer { width: min(620px, 96vw); height: 100%; overflow-y: auto; background: var(--bg, #0b111b); border-left: 1px solid var(--border, #1e293b); padding: 22px 24px 36px; box-shadow: -12px 0 40px rgba(0,0,0,0.5); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .drawer-close { background: transparent; border: 1px solid var(--border, #263244); color: var(--ink, #e2e8f0); border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .drawer-close:hover { background: rgba(148,163,184,0.12); }
+    .drawer-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+    .drawer-kpi { background: rgba(148,163,184,0.06); border: 1px solid var(--border, #1e293b); border-radius: 10px; padding: 10px; }
+    .drawer-kpi .k-lbl { font-size: 10.5px; color: var(--ink-muted, #94a3b8); text-transform: uppercase; letter-spacing: .04em; }
+    .drawer-kpi .k-val { font-size: 16px; font-weight: 700; margin-top: 3px; }
+    .clickable-card { cursor: pointer; transition: border-color .15s, transform .15s; }
+    .clickable-card:hover { border-color: var(--accent, #38bdf8) !important; transform: translateY(-1px); }
+    @media (max-width: 640px) { .drawer-kpis { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -749,6 +762,49 @@
     </footer>
   </div>
 
+  <!-- STRATEGY DETAIL DRAWER -->
+  <div id="stratModal" class="modal-backdrop view-hidden" onclick="if(event.target===this) closeStrategyDetail()">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="Detalle de estrategia">
+      <div class="drawer-head">
+        <div>
+          <span class="badge watch" id="drBadge">Estrategia</span>
+          <h2 class="panel-title" id="drTitle" style="margin-top:6px;font-size:18px;">—</h2>
+          <div class="panel-sub" id="drRule" style="margin-top:4px;">—</div>
+        </div>
+        <button class="drawer-close" type="button" onclick="closeStrategyDetail()">✕ Cerrar</button>
+      </div>
+
+      <div class="drawer-kpis" id="drKpis"></div>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <div class="panel-head">
+          <h3 class="panel-title" style="font-size:13.5px;">Distribución Actual del Capital</h3>
+          <span class="panel-sub mono" id="drDistNote">—</span>
+        </div>
+        <div id="drBar" style="display:flex;width:100%;height:14px;border-radius:8px;overflow:hidden;margin:8px 0 10px;background:rgba(148,163,184,0.14);"></div>
+        <div id="drBreakdown"></div>
+      </section>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <div class="panel-head">
+          <h3 class="panel-title" style="font-size:13.5px;">Curva Propia de Patrimonio</h3>
+          <span class="panel-sub mono" id="drCurveHover">Evolución diaria</span>
+        </div>
+        <div class="chart-box">
+          <svg class="chart-svg" id="drCurveSvg" viewBox="0 0 540 165" role="img" aria-label="Curva de la estrategia"></svg>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title" style="font-size:13.5px;">Última Decisión Registrada</h3>
+          <span class="panel-sub mono" id="drUpdated">—</span>
+        </div>
+        <div id="drLastAction" style="font-size:13px;color:var(--ink-muted);line-height:1.5;">—</div>
+      </section>
+    </div>
+  </div>
+
   <script>
     let DATA = null;
     let hideUsd = false;
@@ -968,13 +1024,13 @@
       ].filter(c => c.obj);
       mGrid.innerHTML = cards.map(({ obj, note }) => {
         const rCls = obj.ret_pct > 0 ? "pos" : obj.ret_pct < 0 ? "neg" : "";
-        return `<div class="climate-card">
+        return `<div class="climate-card clickable-card" onclick="openStrategyDetail('master', '${esc(obj.id)}')">
           <div class="climate-head">
             <span class="climate-title">${esc(obj.name)}</span>
             <span class="badge ${obj.ret_pct >= 0 ? "ok" : "watch"}">${fmtPct(obj.ret_pct, 2)}</span>
           </div>
           <div class="climate-desc mono ${rCls}" style="font-size:19px;font-weight:700;">${fmtUsd(obj.equity)}</div>
-          <div class="climate-action">${esc(obj.last_action || "")}<br><span style="opacity:.75">${esc(note)}</span></div>
+          <div class="climate-action">${esc(obj.last_action || "")}<br><span style="opacity:.75">${esc(note)}</span> <span style="color:var(--accent);font-weight:600;">· Ver detalle →</span></div>
         </div>`;
       }).join("");
 
@@ -982,8 +1038,8 @@
       if (sBody) {
         sBody.innerHTML = specs.map(sp => {
           const rCls = sp.ret_pct > 0 ? "pos" : sp.ret_pct < 0 ? "neg" : "";
-          return `<tr>
-            <td><div class="sym-cell"><span class="sym-ticker">${esc(sp.name)}</span></div></td>
+          return `<tr class="clickable" onclick="openStrategyDetail('spec', '${esc(sp.id)}')">
+            <td><div class="sym-cell"><span class="sym-ticker">${esc(sp.name)}</span><span class="sym-name" style="color:var(--accent);">Clic para ver distribución y curva →</span></div></td>
             <td><span class="badge watch">${esc(sp.asset_class)}</span></td>
             <td class="num mono">${fmtUsd(sp.equity)}</td>
             <td class="num mono ${rCls}">${fmtPct(sp.ret_pct, 2)}</td>
@@ -1358,8 +1414,8 @@
           const rCls = r.ret_pct > 0 ? "pos" : r.ret_pct < 0 ? "neg" : "";
           const roleCls = r.role === "Campeón" ? "ok" : "watch";
           const syms = (r.active_symbols || []).length ? r.active_symbols.join(", ") : "100% efectivo";
-          return `<tr>
-            <td><div class="sym-cell"><span class="sym-ticker">${esc(r.name)}</span><span class="sym-name">${esc(r.rule)}</span></div></td>
+          return `<tr class="clickable" onclick="openStrategyDetail('arena', '${esc(r.id)}')">
+            <td><div class="sym-cell"><span class="sym-ticker">${esc(r.name)}</span><span class="sym-name">${esc(r.rule)} · <span style="color:var(--accent)">Ver detalle →</span></span></div></td>
             <td><span class="badge ${roleCls}">${esc(r.role)}</span></td>
             <td class="num mono">${fmtUsd(r.equity)}</td>
             <td class="num mono ${rCls}">${fmtPct(r.ret_pct, 2)}</td>
@@ -1396,13 +1452,13 @@
         ].filter(c => c.obj);
         mGrid.innerHTML = cards.map(({ obj, note }) => {
           const rCls = obj.ret_pct > 0 ? "pos" : obj.ret_pct < 0 ? "neg" : "";
-          return `<div class="climate-card">
+          return `<div class="climate-card clickable-card" onclick="openStrategyDetail('master', '${esc(obj.id)}')">
             <div class="climate-head">
               <span class="climate-title">${esc(obj.name)}</span>
               <span class="badge ${obj.ret_pct >= 0 ? "ok" : "watch"}">${fmtPct(obj.ret_pct, 2)}</span>
             </div>
             <div class="climate-desc mono ${rCls}" style="font-size:18px;font-weight:700;">${fmtUsd(obj.equity)}</div>
-            <div class="climate-action">${esc(obj.last_action || "")}<br><span style="opacity:.75">${esc(note)}</span></div>
+            <div class="climate-action">${esc(obj.last_action || "")}<br><span style="opacity:.75">${esc(note)}</span> <span style="color:var(--accent);font-weight:600;">· Ver detalle →</span></div>
           </div>`;
         }).join("");
 
@@ -1414,8 +1470,8 @@
         const specs = dt.specialists || [];
         sBody.innerHTML = specs.length ? specs.map(sp => {
           const rCls = sp.ret_pct > 0 ? "pos" : sp.ret_pct < 0 ? "neg" : "";
-          return `<tr>
-            <td><div class="sym-cell"><span class="sym-ticker">${esc(sp.name)}</span></div></td>
+          return `<tr class="clickable" onclick="openStrategyDetail('spec', '${esc(sp.id)}')">
+            <td><div class="sym-cell"><span class="sym-ticker">${esc(sp.name)}</span><span class="sym-name" style="color:var(--accent);">Ver detalle →</span></div></td>
             <td><span class="badge watch">${esc(sp.asset_class)}</span></td>
             <td class="num mono">${fmtUsd(sp.equity)}</td>
             <td class="num mono ${rCls}">${fmtPct(sp.ret_pct, 2)}</td>
@@ -1426,6 +1482,127 @@
         sBody.innerHTML = `<tr><td colspan="5" class="empty-state">La Máquina Total registrará su primera ronda en la próxima ejecución automática.</td></tr>`;
       }
     }
+
+    function closeStrategyDetail() {
+      const m = document.getElementById("stratModal");
+      if (m) m.classList.add("view-hidden");
+    }
+
+    function openStrategyDetail(kind, id) {
+      if (!DATA) return;
+      const dt = DATA.director_total || {};
+      const ar = DATA.arena || {};
+      let item = null;
+      let badgeTxt = "";
+      let breakdown = [];
+      let cashUsd = null;
+      let budget = 10000;
+
+      if (kind === "master") {
+        item = dt[id];
+        badgeTxt = "Portafolio Maestro · Director Dinámico";
+        if (item) {
+          budget = Number(item.budget_usd || 10000);
+          breakdown = (item.allocation || []).map(a => ({
+            symbol: a.label,
+            side: a.side === "SHORT" ? "CORTO" : (a.side === "CASH" ? "EFECTIVO" : "ACTIVO"),
+            pct: a.weight_pct,
+            usd: a.usd,
+          }));
+          cashUsd = 0;
+        }
+      } else if (kind === "spec") {
+        item = (dt.specialists || []).find(s => s.id === id);
+        if (item) {
+          badgeTxt = `Especialista · ${item.asset_class}`;
+          budget = Number(item.budget_usd || 10000);
+          cashUsd = Number(item.cash_usd ?? item.equity);
+          breakdown = item.breakdown || [];
+        }
+      } else if (kind === "arena") {
+        item = [...(ar.us || []), ...(ar.crypto || [])].find(r => r.id === id);
+        if (item) {
+          badgeTxt = `Liga en Vivo · ${item.role}`;
+          budget = Number(item.budget_usd || 10000);
+          cashUsd = Number(item.cash_usd ?? item.equity);
+          const inv = Math.max(0, Number(item.equity) - cashUsd);
+          const syms = item.active_symbols || [];
+          if (syms.length && inv > 1) {
+            const per = inv / syms.length;
+            breakdown = syms.map(s => ({
+              symbol: s,
+              side: (item.last_action || "").toUpperCase().includes("SHORT") ? "CORTO" : "LARGO",
+              pct: Number(((per / Number(item.equity)) * 100).toFixed(1)),
+              usd: Number(per.toFixed(2)),
+            }));
+          }
+        }
+      }
+      if (!item) return;
+
+      document.getElementById("drBadge").textContent = badgeTxt;
+      document.getElementById("drTitle").textContent = item.name;
+      document.getElementById("drRule").textContent = item.rule || "Regla auditada del sistema.";
+      document.getElementById("drUpdated").textContent = item.last_key || (dt.regime && dt.regime.updated_at) || "En vivo";
+      document.getElementById("drLastAction").textContent = item.last_action || "Sin acciones recientes.";
+
+      const eq = Number(item.equity || budget);
+      const ret = Number(item.ret_pct || 0);
+      const invUsd = cashUsd !== null ? Math.max(0, eq - cashUsd) : eq;
+      const invPct = eq > 0 ? (invUsd / eq) * 100 : 0;
+      const rCls = ret > 0 ? "pos" : ret < 0 ? "neg" : "";
+
+      document.getElementById("drKpis").innerHTML = `
+        <div class="drawer-kpi"><div class="k-lbl">Patrimonio</div><div class="k-val mono">${fmtUsd(eq)}</div></div>
+        <div class="drawer-kpi"><div class="k-lbl">Retorno Vivo</div><div class="k-val mono ${rCls}">${fmtPct(ret, 2)}</div></div>
+        <div class="drawer-kpi"><div class="k-lbl">${kind === "master" ? "Rotaciones" : "Invertido"}</div><div class="k-val mono">${kind === "master" ? (item.switches || 0) : invPct.toFixed(0) + "%"}</div></div>
+        <div class="drawer-kpi"><div class="k-lbl">${kind === "master" ? "Presupuesto" : "Efectivo Libre"}</div><div class="k-val mono">${fmtUsd(kind === "master" ? budget : cashUsd)}</div></div>
+      `;
+
+      // Visual distribution bar + table
+      const segs = [...breakdown];
+      if (kind !== "master" && cashUsd !== null && cashUsd > 1) {
+        segs.push({ symbol: "Efectivo / USDT Libre", side: "EFECTIVO", pct: Number(((cashUsd / eq) * 100).toFixed(1)), usd: Number(cashUsd.toFixed(2)) });
+      }
+      const palette = ["#38bdf8", "#22c55e", "#f59e0b", "#a78bfa", "#f43f5e", "#14b8a6"];
+      const totPct = segs.reduce((a, b) => a + Math.max(0, Number(b.pct || 0)), 0) || 100;
+      document.getElementById("drDistNote").textContent = breakdown.length ? `${breakdown.length} bloque(s) activos` : "100% protegido en efectivo";
+      document.getElementById("drBar").innerHTML = segs.map((s, idx) => {
+        const col = s.side === "EFECTIVO" ? "#475569" : (s.side === "CORTO" ? "#f43f5e" : palette[idx % palette.length]);
+        return `<div title="${esc(s.symbol)}: ${s.pct}%" style="width:${(Math.max(0, s.pct) / totPct * 100).toFixed(1)}%;background:${col};height:100%;"></div>`;
+      }).join("");
+
+      document.getElementById("drBreakdown").innerHTML = `<div class="table-wrap"><table>
+        <thead><tr><th>Activo / Bloque</th><th>Dirección</th><th class="num">Peso</th><th class="num">Monto</th>${breakdown.some(b => b.price != null) ? '<th class="num">Precio / PnL</th>' : ''}</tr></thead>
+        <tbody>${segs.map(s => {
+          const bCls = s.side === "CORTO" ? "trigger" : (s.side === "EFECTIVO" ? "watch" : "ok");
+          const pxCell = breakdown.some(b => b.price != null)
+            ? `<td class="num mono">${s.price != null ? "$" + Number(s.price).toLocaleString("en-US") : "—"}${s.pnl_pct != null ? " (" + fmtPct(s.pnl_pct, 1) + ")" : ""}</td>`
+            : "";
+          return `<tr>
+            <td><strong>${esc(s.symbol)}</strong></td>
+            <td><span class="badge ${bCls}">${esc(s.side)}</span></td>
+            <td class="num mono">${Number(s.pct).toFixed(1)}%</td>
+            <td class="num mono">${fmtUsd(s.usd)}</td>
+            ${pxCell}
+          </tr>`;
+        }).join("")}</tbody>
+      </table></div>`;
+
+      // Strategy own equity curve
+      const rawC = item.equity_curve || [];
+      const pts = rawC.length ? rawC.map(p => ({ t: p.date.slice(5), c: Number(p.equity) })) : [{ t: "Hoy", c: eq }];
+      drawInteractiveLineChart(document.getElementById("drCurveSvg"), pts, {
+        color: ret >= 0 ? "#22c55e" : "#ef4444",
+        refLine: budget,
+        hoverElId: "drCurveHover",
+        fmtY: (v) => hideUsd ? `${((v / budget - 1) * 100).toFixed(1)}%` : `$${Math.round(v).toLocaleString("en-US")}`,
+      });
+
+      document.getElementById("stratModal").classList.remove("view-hidden");
+    }
+
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeStrategyDetail(); });
 
     function renderAll() {
       if (!DATA) return;
