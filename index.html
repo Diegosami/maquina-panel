@@ -586,6 +586,32 @@
 
     <!-- VIEW 2.5: ARENA (LIGA EN VIVO) -->
     <section id="view-arena" class="view-hidden">
+      <section class="panel" style="margin-top:22px;" aria-label="La Máquina Total Multi-Activo">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">LA MÁQUINA TOTAL · Cerebro Multi-Activo en Vivo</h2>
+            <div class="panel-sub" id="dirRegimeSub">Mueve dinámicamente el capital entre Acciones US, Oro/Bonos/ETFs y Cripto Bidireccional según el clima del mercado.</div>
+          </div>
+          <span class="badge watch" id="dirClimateBadge">Cargando</span>
+        </div>
+        <div class="climate-bar" style="margin:12px 0 14px;" id="dirMastersGrid"></div>
+        <div id="dirAllocBar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Especialista Multi-Activo</th>
+                <th>Mercado</th>
+                <th class="num">Patrimonio</th>
+                <th class="num">Retorno</th>
+                <th>Última jugada</th>
+              </tr>
+            </thead>
+            <tbody id="dirSpecsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <div class="climate-bar" style="margin-top:22px;" aria-label="Radar de Estruendos a 2 años">
         <div class="climate-card">
           <div class="climate-head">
@@ -1185,6 +1211,59 @@
       const ar = d.arena || {};
       paintLeague("arenaUsBody", ar.us || []);
       paintLeague("arenaCrBody", ar.crypto || []);
+
+      // Render LA MAQUINA TOTAL (Director Multi-Activo)
+      const dt = d.director_total || null;
+      const badge = document.getElementById("dirClimateBadge");
+      const sub = document.getElementById("dirRegimeSub");
+      const mGrid = document.getElementById("dirMastersGrid");
+      const aBar = document.getElementById("dirAllocBar");
+      const sBody = document.getElementById("dirSpecsBody");
+      if (dt && dt.regime && mGrid) {
+        const reg = dt.regime;
+        const isBear = (reg.climate_key || "").includes("BEAR");
+        badge.textContent = reg.climate_key || "ACTIVO";
+        badge.className = "badge " + (isBear ? "watch" : "ok");
+        const spyTxt = reg.spy_close != null ? `SPY $${reg.spy_close} (vol ${reg.spy_vol20_pct}%)` : "US pendiente";
+        const btcTxt = reg.btc_close != null ? `BTC $${Math.round(reg.btc_close).toLocaleString("en-US")}` : "Cripto pendiente";
+        sub.textContent = `Clima detectado: ${spyTxt} · ${btcTxt} · Actualizado ${reg.updated_at || "—"}`;
+
+        const cards = [
+          { obj: dt.maquina_total, note: "Base 0% margen · Validado 22–26: +33.9%/a, DD -9.0%, Calmar 3.79" },
+          { obj: dt.maquina_total_15x, note: "Pool 1.5× (6.5% int.) · Validado 22–26: +48.6%/a, DD -13.5%, Calmar 3.60" },
+          { obj: dt.modo_fondeo, note: "Prop-Firm DD < 7% · Validado 22–26: +22.7%/a, 78% meses verdes" },
+        ].filter(c => c.obj);
+        mGrid.innerHTML = cards.map(({ obj, note }) => {
+          const rCls = obj.ret_pct > 0 ? "pos" : obj.ret_pct < 0 ? "neg" : "";
+          return `<div class="climate-card">
+            <div class="climate-head">
+              <span class="climate-title">${esc(obj.name)}</span>
+              <span class="badge ${obj.ret_pct >= 0 ? "ok" : "watch"}">${fmtPct(obj.ret_pct, 2)}</span>
+            </div>
+            <div class="climate-desc mono ${rCls}" style="font-size:18px;font-weight:700;">${fmtUsd(obj.equity)}</div>
+            <div class="climate-action">${esc(obj.last_action || "")}<br><span style="opacity:.75">${esc(note)}</span></div>
+          </div>`;
+        }).join("");
+
+        const alloc = (dt.maquina_total && dt.maquina_total.allocation) || [];
+        aBar.innerHTML = alloc.map(a =>
+          `<span class="badge watch" style="padding:5px 10px;">${esc(a.label)}: <strong>${a.weight_pct}%</strong> (${fmtUsd(a.usd)})</span>`
+        ).join("");
+
+        const specs = dt.specialists || [];
+        sBody.innerHTML = specs.length ? specs.map(sp => {
+          const rCls = sp.ret_pct > 0 ? "pos" : sp.ret_pct < 0 ? "neg" : "";
+          return `<tr>
+            <td><div class="sym-cell"><span class="sym-ticker">${esc(sp.name)}</span></div></td>
+            <td><span class="badge watch">${esc(sp.asset_class)}</span></td>
+            <td class="num mono">${fmtUsd(sp.equity)}</td>
+            <td class="num mono ${rCls}">${fmtPct(sp.ret_pct, 2)}</td>
+            <td style="font-size:12px; color:var(--ink-muted); max-width:360px;">${esc(sp.last_action)}</td>
+          </tr>`;
+        }).join("") : `<tr><td colspan="5" class="empty-state">Esperando primera corrida de especialistas.</td></tr>`;
+      } else if (sBody) {
+        sBody.innerHTML = `<tr><td colspan="5" class="empty-state">La Máquina Total registrará su primera ronda en la próxima ejecución automática.</td></tr>`;
+      }
     }
 
     function renderAll() {
