@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 07:20 ET",
+  "updated_at": "2026-12-22 07:23 ET",
   "date": "2026-12-21",
   "mode": "POST-CIERRE",
   "budget_usd": 10000.0,
@@ -13,7 +13,7 @@
     "spy_close": 731.48,
     "spy_1d": 0.0056,
     "spy_above_ma": false,
-    "vix": 17.72,
+    "vix": 17.71,
     "climate": {
       "phase": "CAPITULACION",
       "label": "Capitulación",
@@ -435,7 +435,7 @@
       },
       {
         "t": "12-22",
-        "c": 17.72
+        "c": 17.71
       }
     ]
   },
@@ -2736,12 +2736,12 @@
   ],
   "crypto": {
     "available": true,
-    "btc_price": 45456.69,
-    "btc_sma1200": 68755.73,
-    "btc_sma120": 47148.28,
-    "btc_vs_sma": -0.3389,
+    "btc_price": 45403.8,
+    "btc_sma1200": 68755.69,
+    "btc_sma120": 47147.84,
+    "btc_vs_sma": -0.3396,
     "btc_1y_high": 97924.49,
-    "btc_dd_1y": -0.5358,
+    "btc_dd_1y": -0.5363,
     "regime_active": false,
     "btc_series": [
       {
@@ -3200,11 +3200,11 @@
         "symbol": "ADA",
         "pair": "ADAUSDT",
         "name": "Cardano",
-        "price": 0.1245,
-        "ret40h": -0.0604,
-        "rsi2": 44.9,
+        "price": 0.1246,
+        "ret40h": -0.0596,
+        "rsi2": 48.3,
         "sma10": 0.1264,
-        "dist_sma10": -0.0153,
+        "dist_sma10": -0.0146,
         "atr20": 0.0011,
         "donch_hi150": 0.1517,
         "donch_lo150": 0.1165,
@@ -3361,7 +3361,7 @@
           },
           {
             "t": "12-22 12h",
-            "c": 0.1245,
+            "c": 0.1246,
             "s": 0.1264
           }
         ]
@@ -3371,10 +3371,10 @@
         "pair": "AVAXUSDT",
         "name": "Avalanche",
         "price": 5.68,
-        "ret40h": -0.0503,
-        "rsi2": 43.6,
+        "ret40h": -0.0507,
+        "rsi2": 41.2,
         "sma10": 5.77,
-        "dist_sma10": -0.0147,
+        "dist_sma10": -0.015,
         "atr20": 0.04,
         "donch_hi150": 6.7,
         "donch_lo150": 5.15,
@@ -3531,8 +3531,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 5.681,
-            "s": 5.7657
+            "c": 5.679,
+            "s": 5.7655
           }
         ]
       },
@@ -3540,12 +3540,12 @@
         "symbol": "ETH",
         "pair": "ETHUSDT",
         "name": "Ethereum",
-        "price": 1473.24,
-        "ret40h": -0.0443,
-        "rsi2": 52.9,
-        "sma10": 1487.54,
-        "dist_sma10": -0.0096,
-        "atr20": 16.69,
+        "price": 1471.07,
+        "ret40h": -0.0457,
+        "rsi2": 49.3,
+        "sma10": 1487.32,
+        "dist_sma10": -0.0109,
+        "atr20": 16.58,
         "donch_hi150": 1709.24,
         "donch_lo150": 1288.06,
         "donch_hi60": 1575.89,
@@ -3701,8 +3701,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 1473.24,
-            "s": 1487.539
+            "c": 1471.07,
+            "s": 1487.322
           }
         ]
       },
@@ -3710,12 +3710,12 @@
         "symbol": "XRP",
         "pair": "XRPUSDT",
         "name": "XRP",
-        "price": 0.7453,
-        "ret40h": -0.0424,
-        "rsi2": 42.2,
-        "sma10": 0.7538,
-        "dist_sma10": -0.0113,
-        "atr20": 0.0054,
+        "price": 0.7441,
+        "ret40h": -0.0439,
+        "rsi2": 29.7,
+        "sma10": 0.7537,
+        "dist_sma10": -0.0128,
+        "atr20": 0.0053,
         "donch_hi150": 0.9581,
         "donch_lo150": 0.71,
         "donch_hi60": 0.7995,
@@ -3871,8 +3871,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 0.7453,
-            "s": 0.7538
+            "c": 0.7441,
+            "s": 0.7537
           }
         ]
       },
@@ -3880,12 +3880,12 @@
         "symbol": "SOL",
         "pair": "SOLUSDT",
         "name": "Solana",
-        "price": 57.5,
-        "ret40h": -0.0336,
-        "rsi2": 54.4,
-        "sma10": 57.91,
-        "dist_sma10": -0.0071,
-        "atr20": 0.46,
+        "price": 57.38,
+        "ret40h": -0.0356,
+        "rsi2": 44.9,
+        "sma10": 57.9,
+        "dist_sma10": -0.009,
+        "atr20": 0.45,
         "donch_hi150": 73.93,
         "donch_lo150": 53.67,
         "donch_hi60": 60.52,
@@ -4041,8 +4041,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 57.5,
-            "s": 57.913
+            "c": 57.38,
+            "s": 57.901
           }
         ]
       },
@@ -4050,11 +4050,11 @@
         "symbol": "LINK",
         "pair": "LINKUSDT",
         "name": "Chainlink",
-        "price": 7.61,
-        "ret40h": -0.0328,
-        "rsi2": 50.7,
+        "price": 7.6,
+        "ret40h": -0.0334,
+        "rsi2": 48.3,
         "sma10": 7.69,
-        "dist_sma10": -0.011,
+        "dist_sma10": -0.0115,
         "atr20": 0.06,
         "donch_hi150": 9.41,
         "donch_lo150": 6.76,
@@ -4211,8 +4211,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 7.605,
-            "s": 7.6892
+            "c": 7.6,
+            "s": 7.6887
           }
         ]
       },
@@ -4220,11 +4220,11 @@
         "symbol": "LTC",
         "pair": "LTCUSDT",
         "name": "Litecoin",
-        "price": 41.99,
-        "ret40h": -0.0307,
-        "rsi2": 61.5,
+        "price": 41.96,
+        "ret40h": -0.0314,
+        "rsi2": 59.1,
         "sma10": 41.89,
-        "dist_sma10": 0.0024,
+        "dist_sma10": 0.0017,
         "atr20": 0.41,
         "donch_hi150": 45.2,
         "donch_lo150": 31.43,
@@ -4381,8 +4381,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 41.99,
-            "s": 41.89
+            "c": 41.96,
+            "s": 41.887
           }
         ]
       },
@@ -4391,10 +4391,10 @@
         "pair": "DOGEUSDT",
         "name": "Dogecoin",
         "price": 0.0476,
-        "ret40h": -0.0256,
-        "rsi2": 52.6,
+        "ret40h": -0.0262,
+        "rsi2": 50.2,
         "sma10": 0.0478,
-        "dist_sma10": -0.0045,
+        "dist_sma10": -0.005,
         "atr20": 0.0004,
         "donch_hi150": 0.0604,
         "donch_lo150": 0.0423,
@@ -4560,12 +4560,12 @@
         "symbol": "BTC",
         "pair": "BTCUSDT",
         "name": "Bitcoin",
-        "price": 45456.69,
-        "ret40h": -0.0212,
-        "rsi2": 65.1,
-        "sma10": 45331.05,
-        "dist_sma10": 0.0028,
-        "atr20": 356.95,
+        "price": 45403.8,
+        "ret40h": -0.0224,
+        "rsi2": 62.3,
+        "sma10": 45325.76,
+        "dist_sma10": 0.0017,
+        "atr20": 354.31,
         "donch_hi150": 61222.53,
         "donch_lo150": 42266.05,
         "donch_hi60": 48656.86,
@@ -4721,8 +4721,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 45456.69,
-            "s": 45331.048
+            "c": 45403.8,
+            "s": 45325.759
           }
         ]
       },
@@ -4730,12 +4730,12 @@
         "symbol": "BNB",
         "pair": "BNBUSDT",
         "name": "BNB",
-        "price": 443.5,
-        "ret40h": -0.0173,
-        "rsi2": 63.3,
-        "sma10": 442.71,
-        "dist_sma10": 0.0018,
-        "atr20": 2.83,
+        "price": 443.3,
+        "ret40h": -0.0177,
+        "rsi2": 61.8,
+        "sma10": 442.69,
+        "dist_sma10": 0.0014,
+        "atr20": 2.82,
         "donch_hi150": 569.5,
         "donch_lo150": 413.55,
         "donch_hi60": 456.67,
@@ -4891,8 +4891,8 @@
           },
           {
             "t": "12-22 12h",
-            "c": 443.5,
-            "s": 442.71
+            "c": 443.3,
+            "s": 442.69
           }
         ]
       }
@@ -5067,9 +5067,9 @@
   "crash_radar": {
     "btc": {
       "asset": "Bitcoin (BTC)",
-      "price": 45456.69,
+      "price": 45403.8,
       "high_1y": 97924.49,
-      "dd_1y": -0.5358,
+      "dd_1y": -0.5363,
       "trigger_dd": -0.55,
       "active": true,
       "tone": "trigger",
@@ -5392,8 +5392,8 @@
       "spy_close": 731.48,
       "spy_sma200": 731.88,
       "spy_vol20_pct": 26.7,
-      "btc_close": 45456.69,
-      "btc_sma1200": 68755.73,
+      "btc_close": 45403.8,
+      "btc_sma1200": 68755.69,
       "updated_at": "2026-12-22 12:00 UTC"
     },
     "maquina_total": {
@@ -5401,7 +5401,7 @@
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
       "rule": "Cerebro unificado 1.0× (0% margen): rota dinámicamente entre Acciones US O5, Macro Oro/Bonos M2, MR-ETFs y Cripto Bidireccional según clima.",
       "budget_usd": 10000.0,
-      "equity": 10031.08,
+      "equity": 10031.37,
       "ret_pct": 0.0031,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
@@ -5411,28 +5411,28 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 45.0,
-          "usd": 4513.99
+          "usd": 4514.12
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
           "weight_pct": 25.0,
-          "usd": 2507.77
+          "usd": 2507.84
         },
         {
           "id": "macro_m2",
           "label": "Macro Oro/Bonos/Índices (M2)",
           "side": "LONG",
           "weight_pct": 20.0,
-          "usd": 2006.22
+          "usd": 2006.27
         },
         {
           "id": "cr_brk3",
           "label": "Cripto Breakout 4H (BRK3)",
           "side": "LONG",
           "weight_pct": 10.0,
-          "usd": 1003.11
+          "usd": 1003.14
         }
       ],
       "equity_curve": [
@@ -5460,6 +5460,16 @@
           "date": "2026-12-22",
           "equity": 10031.08,
           "ret_pct": 0.0031
+        },
+        {
+          "date": "2026-12-21",
+          "equity": 10029.96,
+          "ret_pct": 0.003
+        },
+        {
+          "date": "2026-12-22",
+          "equity": 10031.37,
+          "ret_pct": 0.0031
         }
       ]
     },
@@ -5468,8 +5478,8 @@
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
       "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
       "budget_usd": 10000.0,
-      "equity": 10045.29,
-      "ret_pct": 0.0045,
+      "equity": 10044.42,
+      "ret_pct": 0.0044,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.5×).",
       "allocation": [
@@ -5478,28 +5488,28 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 45.0,
-          "usd": 4520.38
+          "usd": 4519.99
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
           "weight_pct": 25.0,
-          "usd": 2511.32
+          "usd": 2511.11
         },
         {
           "id": "macro_m2",
           "label": "Macro Oro/Bonos/Índices (M2)",
           "side": "LONG",
           "weight_pct": 20.0,
-          "usd": 2009.06
+          "usd": 2008.88
         },
         {
           "id": "cr_brk3",
           "label": "Cripto Breakout 4H (BRK3)",
           "side": "LONG",
           "weight_pct": 10.0,
-          "usd": 1004.53
+          "usd": 1004.44
         }
       ],
       "equity_curve": [
@@ -5527,6 +5537,16 @@
           "date": "2026-12-22",
           "equity": 10045.29,
           "ret_pct": 0.0045
+        },
+        {
+          "date": "2026-12-21",
+          "equity": 10042.31,
+          "ret_pct": 0.0042
+        },
+        {
+          "date": "2026-12-22",
+          "equity": 10044.42,
+          "ret_pct": 0.0044
         }
       ]
     },
@@ -5594,6 +5614,16 @@
           "date": "2026-12-22",
           "equity": 10031.08,
           "ret_pct": 0.0031
+        },
+        {
+          "date": "2026-12-21",
+          "equity": 10029.68,
+          "ret_pct": 0.003
+        },
+        {
+          "date": "2026-12-22",
+          "equity": 10031.08,
+          "ret_pct": 0.0031
         }
       ]
     },
@@ -5604,18 +5634,83 @@
         "asset_class": "Macro / Oro / Bonos",
         "rule": "Tendencia multi-horizonte (3m/6m/12m) largo y corto sobre 9 ETFs: Oro (GLD), Bonos (TLT/IEF), Energía (XLE), Real Estate (VNQ) e Índices. Rebalanceo semanal.",
         "budget_usd": 10000.0,
-        "equity": 10000.0,
-        "cash_usd": 10000.0,
-        "ret_pct": 0.0,
+        "equity": 9994.41,
+        "cash_usd": 0.0,
+        "ret_pct": -0.0006,
         "closed_trades": 0,
         "last_key": "2026-12-21",
-        "last_action": "Sin tendencia clara: 100% Cash US3M.",
-        "breakdown": [],
+        "last_action": "Largo: VNQ +30%, XLE +4% | Corto: TLT -32%, IEF -20%, GLD -13%",
+        "breakdown": [
+          {
+            "symbol": "TLT",
+            "side": "CORTO",
+            "pct": 31.8,
+            "usd": 3178.22,
+            "price": 79.98,
+            "pnl_pct": null
+          },
+          {
+            "symbol": "VNQ",
+            "side": "LARGO",
+            "pct": 29.5,
+            "usd": 2953.35,
+            "price": 95.44,
+            "pnl_pct": null
+          },
+          {
+            "symbol": "IEF",
+            "side": "CORTO",
+            "pct": 20.4,
+            "usd": 2035.86,
+            "price": 90.72,
+            "pnl_pct": null
+          },
+          {
+            "symbol": "GLD",
+            "side": "CORTO",
+            "pct": 12.8,
+            "usd": 1280.28,
+            "price": 331.29,
+            "pnl_pct": null
+          },
+          {
+            "symbol": "EFA",
+            "side": "CORTO",
+            "pct": 6.5,
+            "usd": 645.64,
+            "price": 98.63,
+            "pnl_pct": null
+          },
+          {
+            "symbol": "XLE",
+            "side": "LARGO",
+            "pct": 4.5,
+            "usd": 446.75,
+            "price": 60.55,
+            "pnl_pct": null
+          },
+          {
+            "symbol": "QQQ",
+            "side": "CORTO",
+            "pct": 3.2,
+            "usd": 318.82,
+            "price": 677.99,
+            "pnl_pct": null
+          },
+          {
+            "symbol": "EEM",
+            "side": "CORTO",
+            "pct": 3.1,
+            "usd": 310.83,
+            "price": 57.54,
+            "pnl_pct": null
+          }
+        ],
         "equity_curve": [
           {
             "date": "2026-12-21",
-            "equity": 10000.0,
-            "ret_pct": 0.0
+            "equity": 9994.41,
+            "ret_pct": -0.0006
           }
         ]
       },
@@ -5667,9 +5762,9 @@
         "asset_class": "Cripto 4H",
         "rule": "Bidireccional por tendencia de Bitcoin: en Alcista (> SMA200) mantiene 30% BTC Spot + pánicos -12%; en Bajista (< SMA200 y < SMA20d) abre 50% SHORT BTC.",
         "budget_usd": 10000.0,
-        "equity": 10119.1,
+        "equity": 10124.77,
         "cash_usd": 4995.0,
-        "ret_pct": 0.0119,
+        "ret_pct": 0.0125,
         "closed_trades": 0,
         "last_key": "2026-12-22 12:00 UTC",
         "last_action": "Bear confirmado (BTC $45,457 < SMA20d $47,148): manteniendo SHORT BTC 50%.",
@@ -5677,11 +5772,11 @@
           {
             "symbol": "BTC",
             "side": "CORTO",
-            "pct": 50.6,
-            "usd": 5124.1,
+            "pct": 50.7,
+            "usd": 5129.77,
             "entry_price": 46618.96,
-            "price": 45456.69,
-            "pnl_pct": 0.0238
+            "price": 45403.8,
+            "pnl_pct": 0.0249
           }
         ],
         "equity_curve": [
@@ -5697,8 +5792,8 @@
           },
           {
             "date": "2026-12-22",
-            "equity": 10119.1,
-            "ret_pct": 0.0119
+            "equity": 10124.77,
+            "ret_pct": 0.0125
           }
         ]
       },
@@ -5751,7 +5846,7 @@
     {
       "date": "2026-12-21",
       "mode": "POST-CIERRE",
-      "vix": 17.72,
+      "vix": 17.71,
       "open_slots": 0,
       "actions": [
         "[POST-CIERRE] COMPRA CRM $2,500.00 (@155.35, 10d -13.6%, RSI2=15.5) | Gemini=macro_or_sector_panic dmg=33%"
