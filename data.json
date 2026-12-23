@@ -5444,45 +5444,52 @@
       "spy_vol20_pct": 21.1,
       "btc_close": 47187.49,
       "btc_sma1200": 68698.57,
-      "updated_at": "2026-12-23 08:00 UTC"
+      "updated_at": "2026-12-23 14:00 UTC"
     },
     "maquina_total": {
       "id": "maquina_total",
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
       "rule": "Cerebro unificado 1.0× (0% margen): rota dinámicamente entre Acciones US O5, Macro Oro/Bonos M2, MR-ETFs y Cripto Bidireccional según clima.",
       "budget_usd": 10000.0,
-      "equity": 9967.04,
-      "ret_pct": -0.0033,
-      "switches": 0,
-      "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
+      "equity": 9963.3,
+      "ret_pct": -0.0037,
+      "switches": 1,
+      "last_action": "Rotación a clima US_TURB+CR_BEAR (turnover 50%).",
       "allocation": [
         {
           "id": "o5",
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
-          "weight_pct": 45.0,
-          "usd": 4485.17
+          "weight_pct": 35.0,
+          "usd": 3487.15
         },
         {
-          "id": "cr_c5",
-          "label": "Cripto Bidir Short BTC (C5)",
-          "side": "SHORT",
+          "id": "cr_1h_mr2",
+          "label": "Cripto Reversión 1H Bidir (MR2)",
+          "side": "LONG",
           "weight_pct": 25.0,
-          "usd": 2491.76
+          "usd": 2490.82
         },
         {
           "id": "macro_m2",
           "label": "Macro Oro/Bonos/Índices (M2)",
           "side": "LONG",
-          "weight_pct": 20.0,
-          "usd": 1993.41
+          "weight_pct": 15.0,
+          "usd": 1494.49
+        },
+        {
+          "id": "cr_c5",
+          "label": "Cripto Bidir Short BTC (C5)",
+          "side": "SHORT",
+          "weight_pct": 15.0,
+          "usd": 1494.49
         },
         {
           "id": "cr_brk3",
           "label": "Cripto Breakout 4H (BRK3)",
           "side": "LONG",
           "weight_pct": 10.0,
-          "usd": 996.7
+          "usd": 996.33
         }
       ],
       "equity_curve": [
@@ -5523,8 +5530,8 @@
         },
         {
           "date": "2026-12-23",
-          "equity": 9967.04,
-          "ret_pct": -0.0033
+          "equity": 9963.3,
+          "ret_pct": -0.0037
         }
       ]
     },
@@ -5533,38 +5540,45 @@
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
       "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
       "budget_usd": 10000.0,
-      "equity": 9946.45,
-      "ret_pct": -0.0054,
-      "switches": 0,
-      "last_action": "Clima estable (US_TURB+CR_BEAR, 1.5×).",
+      "equity": 9940.86,
+      "ret_pct": -0.0059,
+      "switches": 1,
+      "last_action": "Rotación a clima US_TURB+CR_BEAR (turnover 50%).",
       "allocation": [
         {
           "id": "o5",
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
-          "weight_pct": 45.0,
-          "usd": 4475.9
+          "weight_pct": 35.0,
+          "usd": 3479.3
         },
         {
-          "id": "cr_c5",
-          "label": "Cripto Bidir Short BTC (C5)",
-          "side": "SHORT",
+          "id": "cr_1h_mr2",
+          "label": "Cripto Reversión 1H Bidir (MR2)",
+          "side": "LONG",
           "weight_pct": 25.0,
-          "usd": 2486.61
+          "usd": 2485.22
         },
         {
           "id": "macro_m2",
           "label": "Macro Oro/Bonos/Índices (M2)",
           "side": "LONG",
-          "weight_pct": 20.0,
-          "usd": 1989.29
+          "weight_pct": 15.0,
+          "usd": 1491.13
+        },
+        {
+          "id": "cr_c5",
+          "label": "Cripto Bidir Short BTC (C5)",
+          "side": "SHORT",
+          "weight_pct": 15.0,
+          "usd": 1491.13
         },
         {
           "id": "cr_brk3",
           "label": "Cripto Breakout 4H (BRK3)",
           "side": "LONG",
           "weight_pct": 10.0,
-          "usd": 994.65
+          "usd": 994.09
         }
       ],
       "equity_curve": [
@@ -5605,8 +5619,8 @@
         },
         {
           "date": "2026-12-23",
-          "equity": 9946.45,
-          "ret_pct": -0.0054
+          "equity": 9940.86,
+          "ret_pct": -0.0059
         }
       ]
     },
@@ -5615,38 +5629,45 @@
       "name": "Modo Fondeo / Prop-Firm (DD < 7%)",
       "rule": "Perfil Prop-Firm (DD objetivo < 7%): incluye 20–25% en colchón T-Bills/Carry + MR-ETFs + Macro M2 para máxima estabilidad mensual.",
       "budget_usd": 10000.0,
-      "equity": 9968.8,
-      "ret_pct": -0.0031,
-      "switches": 0,
-      "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
+      "equity": 9965.81,
+      "ret_pct": -0.0034,
+      "switches": 1,
+      "last_action": "Rotación a clima US_TURB+CR_BEAR (turnover 40%).",
       "allocation": [
         {
           "id": "o5",
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
-          "weight_pct": 30.0,
-          "usd": 2990.64
+          "weight_pct": 25.0,
+          "usd": 2491.45
         },
         {
           "id": "macro_m2",
           "label": "Macro Oro/Bonos/Índices (M2)",
           "side": "LONG",
-          "weight_pct": 25.0,
-          "usd": 2492.2
+          "weight_pct": 20.0,
+          "usd": 1993.16
         },
         {
-          "id": "cr_c5",
-          "label": "Cripto Bidir Short BTC (C5)",
-          "side": "SHORT",
-          "weight_pct": 25.0,
-          "usd": 2492.2
+          "id": "cr_1h_mr2",
+          "label": "Cripto Reversión 1H Bidir (MR2)",
+          "side": "LONG",
+          "weight_pct": 20.0,
+          "usd": 1993.16
         },
         {
           "id": "cash_carry",
           "label": "Colchón T-Bills / Carry",
           "side": "CASH",
           "weight_pct": 20.0,
-          "usd": 1993.76
+          "usd": 1993.16
+        },
+        {
+          "id": "cr_c5",
+          "label": "Cripto Bidir Short BTC (C5)",
+          "side": "SHORT",
+          "weight_pct": 15.0,
+          "usd": 1494.87
         }
       ],
       "equity_curve": [
@@ -5687,8 +5708,8 @@
         },
         {
           "date": "2026-12-23",
-          "equity": 9968.8,
-          "ret_pct": -0.0031
+          "equity": 9965.81,
+          "ret_pct": -0.0034
         }
       ]
     },
@@ -5907,6 +5928,27 @@
             "ret_pct": 0.0
           }
         ]
+      },
+      {
+        "id": "cr_1h_mr2",
+        "name": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "asset_class": "Cripto 1H",
+        "rule": "Reversión intradía 1H Bidireccional (validado 2022–2026, Sharpe combinado 2.06): compra caídas <=-6% en 6h (RSI2<10) y en Bear vende en corto disparos >=+6.9% (RSI2>90). Salida SMA(8h), 14h o stop -4.5%.",
+        "budget_usd": 10000.0,
+        "equity": 10000.0,
+        "cash_usd": 10000.0,
+        "ret_pct": 0.0,
+        "closed_trades": 0,
+        "last_key": "2026-12-23 14:00 UTC",
+        "last_action": "Vigilando 10 Majors cada 1h (caídas <=-6% o disparos >=+6.9%): 100% USDT.",
+        "breakdown": [],
+        "equity_curve": [
+          {
+            "date": "2026-12-23",
+            "equity": 10000.0,
+            "ret_pct": 0.0
+          }
+        ]
       }
     ]
   },
@@ -5995,5 +6037,6 @@
     "dd_22_25": -0.205,
     "placebo_wins": "197/200 (98.5%)"
   },
-  "crypto_updated_at": "2026-12-23 06:27 ET"
+  "crypto_updated_at": "2026-12-23 06:27 ET",
+  "crypto_1h_updated_at": "2026-12-23 09:54 ET"
 }

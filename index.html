@@ -1008,7 +1008,7 @@
         : "Apaga compras Spot Cripto (0%), enciende Short BTC (C5), carga Acciones US Pánico (O5) y activa Macro Oro/Bonos (M2).";
       sum.textContent = `${usDesc} + ${crDesc} → ${decDesc}`;
 
-      const colors = { o5: "#38bdf8", cr_c5: "#f43f5e", macro_m2: "#f59e0b", cr_brk3: "#a78bfa", cr_k3: "#22c55e", etf_mr: "#14b8a6", cash_carry: "#64748b" };
+      const colors = { o5: "#38bdf8", cr_c5: "#f43f5e", macro_m2: "#f59e0b", cr_brk3: "#a78bfa", cr_k3: "#22c55e", etf_mr: "#14b8a6", cr_1h_mr2: "#06b6d4", cash_carry: "#64748b" };
       const alloc = (dt.maquina_total && dt.maquina_total.allocation) || [];
       strip.innerHTML = alloc.map(a =>
         `<div title="${esc(a.label)}: ${a.weight_pct}%" style="width:${a.weight_pct}%;background:${colors[a.id] || '#38bdf8'};height:100%;"></div>`
