@@ -59,7 +59,7 @@
       width: 28px; height: 28px; display: grid; place-items: center;
       border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface); color: var(--ink);
     }
-    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .brand-title { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
     .brand-sub { color: var(--ink-muted); font-size: 13px; margin-left: 4px; font-weight: 400; }
 
     .topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -129,7 +129,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--rule);
     }
-    .panel-title { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+    .panel-title { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
     .panel-sub { font-size: 12px; color: var(--ink-muted); }
 
     .filter-group { display: inline-flex; gap: 4px; }
@@ -257,8 +257,8 @@
     }
     .engine-summary-strip strong { color: var(--ink); }
     .launch-note {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
-      font-size: 14px; color: var(--ink-dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin: 0 0 16px; padding: 12px 16px; background: var(--surface-alt);
+      font-size: 14px; color: var(--ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
     .climate-card {
       background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
@@ -313,6 +313,7 @@
     }
     @media (max-width: 600px) {
       .shell { padding: 14px 12px 48px; }
+      .brand-sub { display: block; margin: 3px 0 0; }
       .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ledger-val { font-size: 18px; }
       th, td { padding: 9px 8px; }
@@ -370,7 +371,7 @@
       </div>
     </header>
 
-    <div class="launch-note" id="liveLaunchNote" role="note" style="margin:0 0 16px;padding:12px 16px;background:var(--surface-alt);color:var(--ink);border-left:3px solid #d6a341;line-height:1.5">Simulación · El historial del 18 al 23 de diciembre de 2026 fue reconstruido.</div>
+    <div class="launch-note" id="liveLaunchNote" role="note">Simulación · El historial del 18 al 23 de diciembre de 2026 fue reconstruido.</div>
     <section class="ledger-strip" aria-label="Resumen operativo global">
       <div class="ledger-cell clickable-card" style="border:0;border-right:1px solid var(--rule);border-radius:0;" onclick="openStrategyDetail('master', 'maquina_total')">
         <div class="ledger-label">LA MÁQUINA TOTAL (1.0×)</div>
