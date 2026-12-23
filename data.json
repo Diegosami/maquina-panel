@@ -5474,7 +5474,7 @@
       "btc_sma1200": 68675.59,
       "updated_at": "2026-12-23 20:00 UTC"
     },
-    "reconstructed_launch": null,
+    "reconstructed_launch": "2026-12-18..2026-12-23",
     "movements": [
       {
         "motor_id": "cr_carry3",
@@ -5702,6 +5702,9 @@
       }
     ],
     "maquina_total": {
+      "paper_from": null,
+      "paper_ret_pct": null,
+      "paper_curve": [],
       "id": "maquina_total",
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
       "rule": "Cerebro unificado 1.0× (0% margen): rota dinámicamente entre Acciones US O5, Macro Oro/Bonos M2, MR-ETFs y Cripto Bidireccional según clima.",
@@ -5737,36 +5740,45 @@
         {
           "date": "2026-12-18",
           "equity": 9988.78,
-          "ret_pct": -0.0011
+          "ret_pct": -0.0011,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-19",
           "equity": 9955.37,
-          "ret_pct": -0.0045
+          "ret_pct": -0.0045,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-20",
           "equity": 9944.6,
-          "ret_pct": -0.0055
+          "ret_pct": -0.0055,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-21",
           "equity": 9999.43,
-          "ret_pct": -0.0001
+          "ret_pct": -0.0001,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-22",
           "equity": 9976.96,
-          "ret_pct": -0.0023
+          "ret_pct": -0.0023,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-23",
           "equity": 10035.06,
-          "ret_pct": 0.0035
+          "ret_pct": 0.0035,
+          "origin": "reconstructed"
         }
       ]
     },
     "maquina_total_15x": {
+      "paper_from": null,
+      "paper_ret_pct": null,
+      "paper_curve": [],
       "id": "maquina_total_15x",
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
       "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
@@ -5802,36 +5814,45 @@
         {
           "date": "2026-12-18",
           "equity": 9981.89,
-          "ret_pct": -0.0018
+          "ret_pct": -0.0018,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-19",
           "equity": 9931.82,
-          "ret_pct": -0.0068
+          "ret_pct": -0.0068,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-20",
           "equity": 9915.71,
-          "ret_pct": -0.0084
+          "ret_pct": -0.0084,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-21",
           "equity": 9996.49,
-          "ret_pct": -0.0004
+          "ret_pct": -0.0004,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-22",
           "equity": 9962.76,
-          "ret_pct": -0.0037
+          "ret_pct": -0.0037,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-23",
           "equity": 10050.67,
-          "ret_pct": 0.0051
+          "ret_pct": 0.0051,
+          "origin": "reconstructed"
         }
       ]
     },
     "modo_fondeo": {
+      "paper_from": null,
+      "paper_ret_pct": null,
+      "paper_curve": [],
       "id": "modo_fondeo",
       "name": "Modo Fondeo / Prop-Firm (DD < 7%)",
       "rule": "Perfil Prop-Firm (DD objetivo < 7%): incluye 20–25% en colchón T-Bills/Carry + MR-ETFs + Macro M2 para máxima estabilidad mensual.",
@@ -5881,32 +5902,38 @@
         {
           "date": "2026-12-18",
           "equity": 9992.72,
-          "ret_pct": -0.0007
+          "ret_pct": -0.0007,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-19",
           "equity": 9972.63,
-          "ret_pct": -0.0027
+          "ret_pct": -0.0027,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-20",
           "equity": 9966.1,
-          "ret_pct": -0.0034
+          "ret_pct": -0.0034,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-21",
           "equity": 10005.27,
-          "ret_pct": 0.0005
+          "ret_pct": 0.0005,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-22",
           "equity": 9991.93,
-          "ret_pct": -0.0008
+          "ret_pct": -0.0008,
+          "origin": "reconstructed"
         },
         {
           "date": "2026-12-23",
           "equity": 10023.57,
-          "ret_pct": 0.0024
+          "ret_pct": 0.0024,
+          "origin": "reconstructed"
         }
       ]
     },
@@ -6016,12 +6043,14 @@
           {
             "date": "2026-12-18",
             "equity": 9994.64,
-            "ret_pct": -0.0005
+            "ret_pct": -0.0005,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-21",
             "equity": 10026.01,
-            "ret_pct": 0.0026
+            "ret_pct": 0.0026,
+            "origin": "reconstructed"
           }
         ]
       },
@@ -6043,12 +6072,14 @@
           {
             "date": "2026-12-18",
             "equity": 10001.59,
-            "ret_pct": 0.0002
+            "ret_pct": 0.0002,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-21",
             "equity": 10003.18,
-            "ret_pct": 0.0003
+            "ret_pct": 0.0003,
+            "origin": "reconstructed"
           }
         ]
       },
@@ -6070,12 +6101,14 @@
           {
             "date": "2026-12-18",
             "equity": 10001.59,
-            "ret_pct": 0.0002
+            "ret_pct": 0.0002,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-21",
             "equity": 10003.18,
-            "ret_pct": 0.0003
+            "ret_pct": 0.0003,
+            "origin": "reconstructed"
           }
         ]
       },
@@ -6150,32 +6183,38 @@
           {
             "date": "2026-12-18",
             "equity": 9949.52,
-            "ret_pct": -0.005
+            "ret_pct": -0.005,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-19",
             "equity": 9814.48,
-            "ret_pct": -0.0186
+            "ret_pct": -0.0186,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-20",
             "equity": 9770.1,
-            "ret_pct": -0.023
+            "ret_pct": -0.023,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-21",
             "equity": 9986.65,
-            "ret_pct": -0.0013
+            "ret_pct": -0.0013,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-22",
             "equity": 9919.68,
-            "ret_pct": -0.008
+            "ret_pct": -0.008,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-23",
             "equity": 9630.86,
-            "ret_pct": -0.0369
+            "ret_pct": -0.0369,
+            "origin": "reconstructed"
           }
         ]
       },
@@ -6197,32 +6236,38 @@
           {
             "date": "2026-12-18",
             "equity": 10000.0,
-            "ret_pct": 0.0
+            "ret_pct": 0.0,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-19",
             "equity": 10000.0,
-            "ret_pct": 0.0
+            "ret_pct": 0.0,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-20",
             "equity": 10000.0,
-            "ret_pct": 0.0
+            "ret_pct": 0.0,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-21",
             "equity": 10000.0,
-            "ret_pct": 0.0
+            "ret_pct": 0.0,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-22",
             "equity": 10000.0,
-            "ret_pct": 0.0
+            "ret_pct": 0.0,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-23",
             "equity": 10000.0,
-            "ret_pct": 0.0
+            "ret_pct": 0.0,
+            "origin": "reconstructed"
           }
         ]
       },
@@ -6230,7 +6275,7 @@
         "id": "cr_1h_mr2",
         "name": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
         "asset_class": "Cripto 1H",
-        "rule": "Reversión intradía 1H Bidireccional (validado 2022–2026: +32.3%/a, Sharpe 1.40, peor año +20.5%): compra caídas <=-6% en 6h (RSI2<10) y en Bear vende en corto disparos >=+6.9% (RSI2>90). Ejecución Limit/Maker (0.06% RT) + colateral USDT remunerado (4.5%/a). Salida SMA(8h), 14h o stop -4.5%.",
+        "rule": "Simulación de reversión en velas de una hora. Supone 0,06% de comisión de ida y vuelta y 4,5% anual en el efectivo ocioso.",
         "budget_usd": 10000.0,
         "equity": 10373.59,
         "cash_usd": 10373.59,
@@ -6349,32 +6394,38 @@
           {
             "date": "2026-12-18",
             "equity": 10000.4,
-            "ret_pct": 0.0
+            "ret_pct": 0.0,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-19",
             "equity": 10001.6,
-            "ret_pct": 0.0002
+            "ret_pct": 0.0002,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-20",
             "equity": 10002.8,
-            "ret_pct": 0.0003
+            "ret_pct": 0.0003,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-21",
             "equity": 10004.0,
-            "ret_pct": 0.0004
+            "ret_pct": 0.0004,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-22",
             "equity": 9987.11,
-            "ret_pct": -0.0013
+            "ret_pct": -0.0013,
+            "origin": "reconstructed"
           },
           {
             "date": "2026-12-23",
             "equity": 10373.59,
-            "ret_pct": 0.0374
+            "ret_pct": 0.0374,
+            "origin": "reconstructed"
           }
         ]
       },
@@ -6382,7 +6433,7 @@
         "id": "cr_carry3",
         "name": "CARRY3 · Funding Carry Delta-Neutral",
         "asset_class": "Cripto Neutral",
-        "rule": "Funding Carry Delta-Neutral (validado 2020–2026: Sharpe 5.73, DD -0.1%, correlación 0.00): compra Spot (50%) y vende Perpetuo (50%) en los Top-3 Majors con funding positivo >= 3% APR para cobrar el carry sin riesgo direccional.",
+        "rule": "Simula compras al contado y cortos en perpetuos. La financiación se estima con una tasa de referencia y puede diferir de los cobros reales.",
         "budget_usd": 10000.0,
         "equity": 9995.18,
         "cash_usd": 1.0,
@@ -6435,7 +6486,8 @@
           {
             "date": "2026-12-23",
             "equity": 9995.18,
-            "ret_pct": -0.0005
+            "ret_pct": -0.0005,
+            "origin": "reconstructed"
           }
         ]
       }
@@ -6494,7 +6546,7 @@
       {
         "year": "2010–21*",
         "ret": 0.123,
-        "note": "CAGR 12 años vírgenes (base pura sin filtro)"
+        "note": "CAGR histórico exploratorio de la base sin filtro"
       },
       {
         "year": "2022",

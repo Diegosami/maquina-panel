@@ -99,7 +99,7 @@
     }
     .ledger-cell { padding: 14px 16px; border-right: 1px solid var(--rule); }
     .ledger-cell:last-child { border-right: 0; }
-    .ledger-label { font-size: 11px; color: var(--ink-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .ledger-label { font-size: 12px; color: var(--ink-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
     .ledger-val { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
     .ledger-meta { margin-top: 4px; font-size: 12px; color: var(--ink-muted); }
 
@@ -143,7 +143,7 @@
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
-      text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase;
+      text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.04em; color: var(--ink-dim); padding: 10px 14px;
       border-bottom: 1px solid var(--rule); white-space: nowrap;
     }
@@ -156,13 +156,13 @@
 
     .sym-cell { display: flex; flex-direction: column; gap: 1px; }
     .sym-ticker { font-weight: 600; font-size: 13px; color: var(--ink); }
-    .sym-name { font-size: 11px; color: var(--ink-dim); max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sym-name { font-size: 12px; color: var(--ink-dim); max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .mini-svg { width: 92px; height: 28px; display: block; margin-left: auto; }
 
     .badge {
       display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 5px;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
     }
     .badge.ok { background: var(--pos-bg); color: var(--pos); }
     .badge.veto { background: var(--neg-bg); color: var(--neg); }
@@ -177,10 +177,10 @@
     .chart-svg { width: 100%; height: 156px; display: block; }
     .chart-svg.tall { height: 220px; }
     .chart-caption {
-      margin-top: 6px; font-size: 11px; color: var(--ink-muted);
+      margin-top: 6px; font-size: 12px; color: var(--ink-muted);
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .legend-inline { display: inline-flex; gap: 12px; align-items: center; font-size: 11px; color: var(--ink-muted); }
+    .legend-inline { display: inline-flex; gap: 12px; align-items: center; font-size: 12px; color: var(--ink-muted); }
     .leg-dot { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 4px; }
 
     /* Inspector detail box */
@@ -197,7 +197,7 @@
     .feed-item:last-child { border-bottom: 0; }
     .feed-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 5px; }
     .feed-date { font-size: 12px; font-weight: 600; color: var(--ink); }
-    .feed-meta { font-size: 11px; color: var(--ink-dim); }
+    .feed-meta { font-size: 12px; color: var(--ink-dim); }
     .feed-actions { margin: 0; padding-left: 16px; color: var(--ink-muted); font-size: 12.5px; }
     .feed-actions li + li { margin-top: 4px; }
 
@@ -229,10 +229,10 @@
     .master-eq-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .master-eq { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
     .master-pnl { font-size: 13px; font-weight: 600; }
-    .master-meta { font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+    .master-meta { font-size: 14px; color: var(--ink-muted); line-height: 1.45; }
     .master-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-top: 8px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--ink-dim);
+      padding-top: 8px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-dim);
     }
     .master-link { color: var(--accent); font-weight: 600; }
     .panel-body { padding: 16px 18px 18px; }
@@ -258,7 +258,7 @@
     .engine-summary-strip strong { color: var(--ink); }
     .launch-note {
       margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
-      font-size: 11.5px; color: var(--ink-dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 14px; color: var(--ink-dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
     .climate-card {
       background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
@@ -268,7 +268,7 @@
     .climate-title { font-size: 12px; letter-spacing: 0.01em; color: var(--ink-muted); font-weight: 600; }
     .climate-desc { font-size: 13px; color: var(--ink); line-height: 1.45; }
     .climate-action { font-size: 12px; color: var(--ink-muted); }
-    .climate-pills { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--ink-muted); padding-top: 4px; border-top: 1px solid var(--rule); }
+    .climate-pills { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-muted); padding-top: 4px; border-top: 1px solid var(--rule); }
     .climate-pills strong { color: var(--ink); font-weight: 600; }
 
     .c3-strip {
@@ -326,7 +326,7 @@
     .drawer-close:hover { background: rgba(148,163,184,0.12); }
     .drawer-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
     .drawer-kpi { background: rgba(148,163,184,0.06); border: 1px solid var(--border, #1e293b); border-radius: 10px; padding: 10px; }
-    .drawer-kpi .k-lbl { font-size: 10.5px; color: var(--ink-muted, #94a3b8); text-transform: uppercase; letter-spacing: .04em; }
+    .drawer-kpi .k-lbl { font-size: 12px; color: var(--ink-muted, #94a3b8); text-transform: uppercase; letter-spacing: .04em; }
     .drawer-kpi .k-val { font-size: 16px; font-weight: 700; margin-top: 3px; }
     .clickable-card { cursor: pointer; transition: border-color .15s, transform .15s; }
     .clickable-card:hover { border-color: var(--accent, #38bdf8) !important; transform: translateY(-1px); }
@@ -370,6 +370,7 @@
       </div>
     </header>
 
+    <div class="launch-note" id="liveLaunchNote" role="note" style="margin:0 0 16px;padding:12px 16px;background:var(--surface-alt);color:var(--ink);border-left:3px solid #d6a341;line-height:1.5">Simulación · El historial del 18 al 23 de diciembre de 2026 fue reconstruido.</div>
     <section class="ledger-strip" aria-label="Resumen operativo global">
       <div class="ledger-cell clickable-card" style="border:0;border-right:1px solid var(--rule);border-radius:0;" onclick="openStrategyDetail('master', 'maquina_total')">
         <div class="ledger-label">LA MÁQUINA TOTAL (1.0×)</div>
@@ -418,7 +419,6 @@
         <div class="panel-body">
           <div class="alloc-bar" id="liveAllocStrip"></div>
           <div class="alloc-legend" id="liveAllocLegend"></div>
-          <div class="launch-note" id="liveLaunchNote" style="display:none;"></div>
         </div>
       </section>
 
@@ -457,7 +457,7 @@
       <section class="charts-row" style="margin-top:20px;" aria-label="Gráficos del Sistema y Termómetros de Mercado">
         <div class="panel">
           <div class="panel-head">
-            <h2 class="panel-title">Curva de LA MÁQUINA TOTAL</h2>
+            <h2 class="panel-title">Patrimonio simulado · Serie completa</h2>
             <span class="panel-sub mono" id="curveEnd">0.00%</span>
           </div>
           <div class="chart-box">
@@ -507,11 +507,11 @@
             <div id="positionsContainer"></div>
           </section>
 
-          <section class="panel" style="margin-top:20px;" aria-label="Historial de movimientos reales">
+          <section class="panel" style="margin-top:20px;" aria-label="Historial de movimientos simulados">
             <div class="panel-head">
               <div>
                 <h2 class="panel-title">Movimientos del Sistema · Compras, Ventas y Rebalanceos</h2>
-                <div class="panel-sub">Cada entrada, cierre con ganancia/pérdida real y ajuste de portafolio registrado automáticamente</div>
+                <div class="panel-sub">Simulación con precios de mercado. Incluye movimientos reconstruidos del 18 al 23 de diciembre de 2026.</div>
               </div>
               <div class="filter-group" role="group" aria-label="Filtrar movimientos">
                 <button class="pill-btn active" type="button" data-mov="all">Todos</button>
@@ -705,7 +705,7 @@
         <div class="panel-head">
           <div>
             <h2 class="panel-title">Liga Acciones US en Vivo (Campeón vs 3 Retadores)</h2>
-            <div class="panel-sub">Compiten diario a las 15:50 ET sobre los mismos precios reales y SEC EDGAR fresco ($10,000 virtuales c/u · 0.10% costo)</div>
+            <div class="panel-sub">Ejecución diaria programada desde las 15:10 ET. Cada simulación parte de USD 10.000 con un costo de 0,10%.</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -756,13 +756,13 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Motor US O5 · Rendimiento Anual (0.10%–0.20%)</h2>
+              <h2 class="panel-title">US O5 · Simulación histórica exploratoria</h2>
               <div class="panel-sub">Regla SEC 8-K Item 2.02 (&lt;d) · Calmar 22–25: +1.96 · DD: −20.5%</div>
             </div>
           </div>
           <div class="chart-box">
             <svg class="chart-svg tall" id="benchUsSvg" viewBox="0 0 540 220" role="img" aria-label="Rendimiento anual motor US"></svg>
-            <div class="chart-caption mono"><span>2010–21: CAGR +12.3% (12 años vírgenes sin filtro)</span><span>Placebo 197/200</span></div>
+            <div class="chart-caption mono"><span>2010–21 · Muestra usada en selección</span><span>Placebo 197/200</span></div>
           </div>
         </div>
 
@@ -783,9 +783,8 @@
       <section class="panel" style="margin-top:22px;">
         <div class="panel-head"><h2 class="panel-title">Auditoría Honesta (Qué es real y qué riesgo existe)</h2></div>
         <div class="prose">
-          <p><strong>Motor US O5:</strong> sobrevivió 12 años vírgenes previos (2010–2021: +300% a +370%, incluyendo 132 trades en empresas deslistadas). Vetar SEC 8-K Item 2.02 en los 14 días previos sube 2022–2025 a +284.9% (Calmar 1.96). <strong>Riesgo real:</strong> en 2025–2026 cerca del 78% de la ganancia vino de 5 acciones muy volátiles de IA/semis, y la expectativa prudente a largo plazo es 15% a 35% anual con caídas de 20% a 35%.</p>
-          <p><strong>Motor Cripto C3 (Solo Spot):</strong> auditado únicamente sobre 10 Majors existentes antes de 2022 (sin sesgo de supervivencia). En mercado alcista (BTC &gt; SMA1200) combina 30% BTC Spot con caza de caídas de −12% (+136.7% en 2022–2025, Calmar 1.92, señal cruda +3.72%/40h con 68.6% de acierto). En mercado bajista se protege 100% en USDT. Los shorts en bajista (C4) tienen señal cruda débil (+0.12%/40h) y por eso quedan solo en modo observacional.</p>
-          <p><strong>Cartera combinada 60% US + 40% C3 Spot:</strong> en 2022–2025 logró +217.4% reduciendo el susto máximo de −20.5% a −13.7% (Calmar 2.46) y +59.5% en 2026 OOS, sin deuda ni cortos.</p>
+          <p>Estas cifras proceden de simulaciones históricas. En el estudio 414 se usaron bloques antiguos para elegir variantes. El estudio 415 también seleccionó con datos posteriores al 20 de julio de 2026. Esas muestras perdieron su independencia.</p>
+          <p>Los resultados dependen del universo disponible, los costos y la ejecución simulada. Los saldos de la nube se llevan por separado del sistema local de acciones. La reconstrucción del 18 al 23 de diciembre queda fuera del seguimiento prospectivo.</p>
         </div>
       </section>
     </section>
@@ -1034,7 +1033,7 @@
     function renderKpis(d) {
       document.getElementById("statusDot").classList.toggle("dry", d.mode === "DRY-RUN");
       const upd = d.crypto_1h_updated_at || d.crypto_updated_at || d.updated_at;
-      document.getElementById("statusText").textContent = `EN VIVO 24/7 · ${upd}`;
+      document.getElementById("statusText").textContent = `SIMULACIÓN · ${upd}`;
 
       const dt = d.director_total || null;
       const mt = dt && dt.maquina_total ? dt.maquina_total : null;
@@ -1044,7 +1043,7 @@
 
       document.getElementById("kpiEquity").textContent = fmtUsd(eqShow);
       const retEl = document.getElementById("kpiRet");
-      retEl.textContent = `${fmtPct(retShow, 2)} (${fmtSignedUsd(eqShow - 10000)})`;
+      retEl.textContent = `Total simulado ${fmtPct(retShow, 2)}`;
       retEl.className = "ledger-meta mono " + (retShow > 0 ? "pos" : retShow < 0 ? "neg" : "");
 
       const eq15 = mt15 ? mt15.equity : eqShow;
@@ -1053,7 +1052,7 @@
       if (eq15El) {
         eq15El.textContent = fmtUsd(eq15);
         const r15El = document.getElementById("kpiRet15");
-        r15El.textContent = `${fmtPct(ret15, 2)} (${fmtSignedUsd(eq15 - 10000)})`;
+        r15El.textContent = `Total simulado ${fmtPct(ret15, 2)}`;
         r15El.className = "ledger-meta mono " + (ret15 > 0 ? "pos" : ret15 < 0 ? "neg" : "");
       }
 
@@ -1166,13 +1165,13 @@
 
       if (launchNote && dt.reconstructed_launch) {
         launchNote.style.display = "flex";
-        launchNote.innerHTML = `<span>Historial inicial (${esc(dt.reconstructed_launch)}): reconstruido con precios reales y las reglas ya corregidas (15:10 ET + Macro M2 15mo + CR-1H-MR2).</span><span>Seguimiento 100% en vivo hacia adelante desde 2026-12-23.</span>`;
+        launchNote.innerHTML = `<span><strong>Simulación con historial reconstruido</strong> · 18–23 dic 2026. Los saldos y retornos totales incluyen ese tramo.</span><span>El seguimiento posterior lo excluye. Las tasas de financiación y los costos son estimados.</span>`;
       }
 
       const cards = [
-        { obj: dt.maquina_total, note: "V3 (0% margen) · Validado 22–26: +46.1%/a · Sharpe 2.32 · Peor año +31.9%" },
-        { obj: dt.maquina_total_15x, note: "V3 Pool 1.5× · Validado 22–26: ~+68%/a · Calmar 4.1 · CARRY3 + TOM-QQQ" },
-        { obj: dt.modo_fondeo, note: "Prop-Firm DD < 7% · Incluye Macro M2 + MR-ETFs + 20% CARRY3 Neutral" },
+        { obj: dt.maquina_total, note: "Base sin margen" },
+        { obj: dt.maquina_total_15x, note: "Margen simulado 1,5×" },
+        { obj: dt.modo_fondeo, note: "Perfil de fondeo simulado" },
       ].filter(c => c.obj);
       mGrid.innerHTML = cards.map(({ obj, note }) => {
         const pnl = Number(obj.equity || 10000) - Number(obj.budget_usd || 10000);
@@ -1186,7 +1185,7 @@
             <span class="master-eq mono">${fmtUsd(obj.equity)}</span>
             <span class="master-pnl mono ${rCls}">${fmtSignedUsd(pnl)}</span>
           </div>
-          <div class="master-meta">${esc(note)}</div>
+          <div class="master-meta">${esc(note)} · ${obj.paper_ret_pct == null ? "Seguimiento pendiente de dos fechas posteriores al 23 dic" : "Desde " + esc(obj.paper_from) + " · " + fmtPct(obj.paper_ret_pct, 2)}</div>
           <div class="master-foot">
             <span>${esc(obj.last_action || "")}</span>
             <span class="master-link">Ver detalle →</span>
@@ -1352,7 +1351,7 @@
           const shortMotor = String(ev.motor || "").split("·")[0].trim();
           const clk = ev.motor_id ? `onclick="openStrategyDetail('${esc(ev.motor_kind || 'spec')}', '${esc(ev.motor_id)}')"` : "";
           return `<tr class="${ev.motor_id ? 'clickable' : ''}" ${clk}>
-            <td class="mono" style="font-size:11.5px;color:var(--ink-muted);white-space:nowrap;">${esc(String(ev.ts || "").replace(" UTC", ""))}</td>
+            <td class="mono" style="font-size:12px;color:var(--ink-muted);white-space:nowrap;">${esc(String(ev.ts || "").replace(" UTC", ""))}</td>
             <td style="font-weight:600;white-space:nowrap;">${esc(shortMotor)}</td>
             <td><span class="badge ${actCls}">${esc(ev.action || ev.kind)}</span></td>
             <td class="mono" style="font-weight:600;">${esc(ev.symbol || "—")}</td>
@@ -1630,9 +1629,9 @@
         sub.textContent = `Clima detectado: ${spyTxt} · ${btcTxt} · Actualizado ${reg.updated_at || "—"}`;
 
         const cards = [
-          { obj: dt.maquina_total, note: "Base 0% margen · Validado 22–26: +33.9%/a, DD -9.0%, Calmar 3.79" },
-          { obj: dt.maquina_total_15x, note: "Pool 1.5× (6.5% int.) · Validado 22–26: +48.6%/a, DD -13.5%, Calmar 3.60" },
-          { obj: dt.modo_fondeo, note: "Prop-Firm DD < 7% · Validado 22–26: +22.7%/a, 78% meses verdes" },
+          { obj: dt.maquina_total, note: "Simulación sin margen" },
+          { obj: dt.maquina_total_15x, note: "Margen simulado con interés anual del 6,5%" },
+          { obj: dt.modo_fondeo, note: "Perfil de fondeo simulado" },
         ].filter(c => c.obj);
         mGrid.innerHTML = cards.map(({ obj, note }) => {
           const rCls = obj.ret_pct > 0 ? "pos" : obj.ret_pct < 0 ? "neg" : "";
@@ -1738,7 +1737,7 @@
 
       document.getElementById("drKpis").innerHTML = `
         <div class="drawer-kpi"><div class="k-lbl">Patrimonio</div><div class="k-val mono">${fmtUsd(eq)}</div></div>
-        <div class="drawer-kpi"><div class="k-lbl">Retorno Vivo</div><div class="k-val mono ${rCls}">${fmtPct(ret, 2)}</div></div>
+        <div class="drawer-kpi"><div class="k-lbl">Total simulado</div><div class="k-val mono ${rCls}">${fmtPct(ret, 2)}</div></div>
         <div class="drawer-kpi"><div class="k-lbl">${kind === "master" ? "Rotaciones" : "Invertido"}</div><div class="k-val mono">${kind === "master" ? (item.switches || 0) : invPct.toFixed(0) + "%"}</div></div>
         <div class="drawer-kpi"><div class="k-lbl">${kind === "master" ? "Presupuesto" : "Efectivo Libre"}</div><div class="k-val mono">${fmtUsd(kind === "master" ? budget : cashUsd)}</div></div>
       `;
@@ -1806,11 +1805,11 @@
                 ? `<strong class="${Number(ev.pnl_usd) >= 0 ? 'pos' : 'neg'}">${fmtSignedUsd(ev.pnl_usd)}</strong>`
                 : `<span style="color:var(--ink-dim);">${esc(ev.reason || "—").slice(0, 22)}</span>`;
               return `<tr>
-                <td class="mono" style="font-size:11px;color:var(--ink-muted);white-space:nowrap;">${esc(String(ev.ts || "").replace(" UTC", "").slice(5))}</td>
+                <td class="mono" style="font-size:12px;color:var(--ink-muted);white-space:nowrap;">${esc(String(ev.ts || "").replace(" UTC", "").slice(5))}</td>
                 <td><span class="badge ${aCls}">${esc(ev.action || ev.kind)}</span></td>
                 <td class="mono"><strong>${esc(ev.symbol || "—")}</strong></td>
-                <td class="num mono" style="font-size:11.5px;white-space:nowrap;">${pxStr}</td>
-                <td class="num mono" style="font-size:11.5px;white-space:nowrap;">${pnlStr}</td>
+                <td class="num mono" style="font-size:12px;white-space:nowrap;">${pxStr}</td>
+                <td class="num mono" style="font-size:12px;white-space:nowrap;">${pnlStr}</td>
               </tr>`;
             }).join("")}</tbody>
           </table></div>`;
