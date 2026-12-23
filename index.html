@@ -1123,12 +1123,12 @@
       const usDesc = reg.us_calm ? "Bolsa US en calma alcista" : `Bolsa US en turbulencia (SPY $${reg.spy_close || "—"}, vol ${reg.spy_vol20_pct || "—"}%)`;
       const crDesc = reg.crypto_bull ? "Bitcoin en tendencia alcista (> SMA200)" : `Bitcoin en tendencia bajista ($${reg.btc_close ? Math.round(reg.btc_close).toLocaleString("en-US") : "—"} < SMA200)`;
       const decDesc = reg.crypto_bull
-        ? "Enciende Cripto Spot Bull + Reversión 1H + Breakout y complementa con Acciones US + Oro/ETFs."
-        : "Apaga compras Spot Cripto (0%), enciende Reversión 1H (25%) + Short BTC (15%), carga Acciones US Pánico (35%) y activa Macro Oro/Bonos (15%).";
+        ? "Enciende Trío de Oro V3 (O5 + CR-1H-MR2 + Cripto Bull K3) + Funding Carry (CARRY3) sobre efectivo ocioso."
+        : "Apaga compras Spot Cripto (0%), concentra en Trío de Oro V3 (40% O5 + 35% CR-1H-MR2 + 25% Short BTC C5) + 50% efectivo ocioso en Funding Carry (CARRY3) y TOM-QQQ.";
       sum.textContent = `${usDesc} + ${crDesc} → ${decDesc}`;
 
-      const colors = { o5: "#38bdf8", cr_c5: "#f43f5e", macro_m2: "#f59e0b", cr_brk3: "#a78bfa", cr_k3: "#22c55e", etf_mr: "#14b8a6", cr_1h_mr2: "#06b6d4", cash_carry: "#64748b" };
-      const clickMap = { o5: ["arena", "us_champ_4x25"], cr_k3: ["arena", "cr_k3_50"], macro_m2: ["spec", "macro_m2"], etf_mr: ["spec", "etf_mr"], tom_qqq: ["spec", "tom_qqq"], cr_c5: ["spec", "cr_c5"], cr_brk3: ["spec", "cr_brk3"], cr_1h_mr2: ["spec", "cr_1h_mr2"] };
+      const colors = { o5: "#38bdf8", cr_c5: "#f43f5e", macro_m2: "#f59e0b", cr_brk3: "#a78bfa", cr_k3: "#22c55e", etf_mr: "#14b8a6", cr_1h_mr2: "#06b6d4", cr_carry3: "#10b981", cash_carry: "#64748b" };
+      const clickMap = { o5: ["arena", "us_champ_4x25"], cr_k3: ["arena", "cr_k3_50"], macro_m2: ["spec", "macro_m2"], etf_mr: ["spec", "etf_mr"], tom_qqq: ["spec", "tom_qqq"], cr_c5: ["spec", "cr_c5"], cr_brk3: ["spec", "cr_brk3"], cr_1h_mr2: ["spec", "cr_1h_mr2"], cr_carry3: ["spec", "cr_carry3"] };
       const alloc = (dt.maquina_total && dt.maquina_total.allocation) || [];
       strip.innerHTML = alloc.map(a =>
         `<div title="${esc(a.label)}: ${a.weight_pct}%" style="width:${a.weight_pct}%;background:${colors[a.id] || '#38bdf8'};height:100%;"></div>`
@@ -1145,9 +1145,9 @@
       }
 
       const cards = [
-        { obj: dt.maquina_total, note: "0% margen · Validado 22–26: +37.8%/a · DD -8.6% · Sharpe 2.06" },
-        { obj: dt.maquina_total_15x, note: "Pool 1.5× · Validado 22–26: +56.7%/a · DD -13% · Calmar 3.75" },
-        { obj: dt.modo_fondeo, note: "Prop-Firm DD < 7% · 20% colchón T-Bills · Máxima estabilidad" },
+        { obj: dt.maquina_total, note: "V3 (0% margen) · Validado 22–26: +46.1%/a · Sharpe 2.32 · Peor año +31.9%" },
+        { obj: dt.maquina_total_15x, note: "V3 Pool 1.5× · Validado 22–26: ~+68%/a · Calmar 4.1 · CARRY3 + TOM-QQQ" },
+        { obj: dt.modo_fondeo, note: "Prop-Firm DD < 7% · Incluye Macro M2 + MR-ETFs + 20% CARRY3 Neutral" },
       ].filter(c => c.obj);
       mGrid.innerHTML = cards.map(({ obj, note }) => {
         const pnl = Number(obj.equity || 10000) - Number(obj.budget_usd || 10000);
