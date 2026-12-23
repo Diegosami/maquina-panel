@@ -5470,87 +5470,267 @@
       "spy_close": 731.48,
       "spy_sma200": 731.88,
       "spy_vol20_pct": 26.7,
-      "btc_close": 46971.81,
-      "btc_sma1200": 68675.49,
-      "updated_at": "2026-12-23 16:00 UTC"
+      "btc_close": 46677.58,
+      "btc_sma1200": 68686.85,
+      "updated_at": "2026-12-23 19:00 UTC"
     },
     "reconstructed_launch": null,
+    "movements": [
+      {
+        "motor_id": "cr_carry3",
+        "motor_kind": "spec",
+        "motor": "CARRY3 · Funding Carry Delta-Neutral",
+        "ts": "2026-12-23 16:00 UTC",
+        "kind": "REBALANCEO",
+        "action": "CARRY TOP-3",
+        "symbol": "AVAX, BNB, BTC",
+        "side": "NEUTRAL",
+        "notional_usd": 9994.18,
+        "entry_price": null,
+        "exit_price": null,
+        "pnl_usd": null,
+        "ret_pct": null,
+        "reason": "Funding Hyperliquid: AVAX +10.9%, BNB +10.9%, BTC +10.9%"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-23 04:00 UTC",
+        "kind": "CIERRE",
+        "action": "CIERRA SHORT",
+        "symbol": "BTC",
+        "side": "CORTO",
+        "notional_usd": 2498.08,
+        "entry_price": 48754.86,
+        "exit_price": 47043.86,
+        "pnl_usd": 86.11,
+        "ret_pct": 0.0345,
+        "reason": "CAIDA_SMA8"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-23 02:00 UTC",
+        "kind": "CIERRE",
+        "action": "CIERRA SHORT",
+        "symbol": "ADA",
+        "side": "CORTO",
+        "notional_usd": 2498.08,
+        "entry_price": 0.132,
+        "exit_price": 0.1268,
+        "pnl_usd": 96.88,
+        "ret_pct": 0.0388,
+        "reason": "CAIDA_SMA8"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-23 02:00 UTC",
+        "kind": "CIERRE",
+        "action": "CIERRA SHORT",
+        "symbol": "SOL",
+        "side": "CORTO",
+        "notional_usd": 2498.08,
+        "entry_price": 61.8,
+        "exit_price": 58.94,
+        "pnl_usd": 114.08,
+        "ret_pct": 0.0457,
+        "reason": "CAIDA_SMA8"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-23 02:00 UTC",
+        "kind": "CIERRE",
+        "action": "CIERRA SHORT",
+        "symbol": "DOGE",
+        "side": "CORTO",
+        "notional_usd": 2502.04,
+        "entry_price": 0.05141,
+        "exit_price": 0.04993,
+        "pnl_usd": 70.47,
+        "ret_pct": 0.0282,
+        "reason": "CAIDA_SMA8"
+      },
+      {
+        "motor_id": "cr_c5",
+        "motor_kind": "spec",
+        "motor": "C5 · Cripto Bidir + Short BTC 50%",
+        "ts": "2026-12-23 00:00 UTC",
+        "kind": "CIERRE",
+        "action": "CIERRA SHORT",
+        "symbol": "BTC",
+        "side": "CORTO",
+        "notional_usd": 5005.0,
+        "entry_price": 45370.62,
+        "exit_price": 48033.77,
+        "pnl_usd": -306.8,
+        "ret_pct": -0.0613,
+        "reason": "CRUCE_SMA20d"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-22 23:00 UTC",
+        "kind": "APERTURA",
+        "action": "ABRE SHORT",
+        "symbol": "ADA",
+        "side": "CORTO",
+        "notional_usd": 2497.34,
+        "entry_price": 0.132,
+        "exit_price": null,
+        "pnl_usd": null,
+        "ret_pct": null,
+        "reason": "6h +7.2% · RSI2=99"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-22 23:00 UTC",
+        "kind": "APERTURA",
+        "action": "ABRE SHORT",
+        "symbol": "BTC",
+        "side": "CORTO",
+        "notional_usd": 2497.34,
+        "entry_price": 48754.86,
+        "exit_price": null,
+        "pnl_usd": null,
+        "ret_pct": null,
+        "reason": "6h +7.5% · RSI2=99"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-22 23:00 UTC",
+        "kind": "APERTURA",
+        "action": "ABRE SHORT",
+        "symbol": "SOL",
+        "side": "CORTO",
+        "notional_usd": 2497.34,
+        "entry_price": 61.8,
+        "exit_price": null,
+        "pnl_usd": null,
+        "ret_pct": null,
+        "reason": "6h +7.6% · RSI2=99"
+      },
+      {
+        "motor_id": "cr_1h_mr2",
+        "motor_kind": "spec",
+        "motor": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
+        "ts": "2026-12-22 22:00 UTC",
+        "kind": "APERTURA",
+        "action": "ABRE SHORT",
+        "symbol": "DOGE",
+        "side": "CORTO",
+        "notional_usd": 2501.29,
+        "entry_price": 0.05141,
+        "exit_price": null,
+        "pnl_usd": null,
+        "ret_pct": null,
+        "reason": "6h +7.8% · RSI2=99"
+      },
+      {
+        "motor_id": "cr_c5",
+        "motor_kind": "spec",
+        "motor": "C5 · Cripto Bidir + Short BTC 50%",
+        "ts": "2026-12-18 16:00 UTC",
+        "kind": "APERTURA",
+        "action": "ABRE SHORT",
+        "symbol": "BTC",
+        "side": "CORTO",
+        "notional_usd": 5000.0,
+        "entry_price": 45370.62,
+        "exit_price": null,
+        "pnl_usd": null,
+        "ret_pct": null,
+        "reason": "BTC < SMA200d y SMA20d"
+      },
+      {
+        "motor_id": "macro_m2",
+        "motor_kind": "spec",
+        "motor": "Macro M2 · Oro/Bonos/Índices",
+        "ts": "2026-12-18",
+        "kind": "REBALANCEO",
+        "action": "REBALANCEO",
+        "symbol": "SPY, QQQ, EFA, EEM, GLD",
+        "side": "MIXTO",
+        "notional_usd": 10717.25,
+        "entry_price": null,
+        "exit_price": null,
+        "pnl_usd": null,
+        "ret_pct": null,
+        "reason": "Largo: VNQ +28%, XLE +5% | Corto: TLT -29%, IEF -18%, GLD -12%"
+      }
+    ],
     "maquina_total": {
       "id": "maquina_total",
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
       "rule": "Cerebro unificado 1.0× (0% margen): rota dinámicamente entre Acciones US O5, Macro Oro/Bonos M2, MR-ETFs y Cripto Bidireccional según clima.",
       "budget_usd": 10000.0,
-      "equity": 10043.22,
-      "ret_pct": 0.0043,
-      "switches": 1,
+      "equity": 10051.34,
+      "ret_pct": 0.0051,
+      "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
       "allocation": [
         {
           "id": "o5",
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
-          "weight_pct": 35.0,
-          "usd": 3515.13
+          "weight_pct": 40.0,
+          "usd": 4020.54
         },
         {
           "id": "cr_1h_mr2",
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
-          "weight_pct": 25.0,
-          "usd": 2510.8
-        },
-        {
-          "id": "macro_m2",
-          "label": "Macro Oro/Bonos/Índices (M2)",
-          "side": "LONG",
-          "weight_pct": 15.0,
-          "usd": 1506.48
+          "weight_pct": 35.0,
+          "usd": 3517.97
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
-          "weight_pct": 15.0,
-          "usd": 1506.48
-        },
-        {
-          "id": "cr_brk3",
-          "label": "Cripto Breakout 4H (BRK3)",
-          "side": "LONG",
-          "weight_pct": 10.0,
-          "usd": 1004.32
+          "weight_pct": 25.0,
+          "usd": 2512.84
         }
       ],
       "equity_curve": [
         {
           "date": "2026-12-18",
-          "equity": 9988.01,
-          "ret_pct": -0.0012
+          "equity": 9988.78,
+          "ret_pct": -0.0011
         },
         {
           "date": "2026-12-19",
-          "equity": 9968.97,
-          "ret_pct": -0.0031
+          "equity": 9957.5,
+          "ret_pct": -0.0043
         },
         {
           "date": "2026-12-20",
-          "equity": 9969.8,
-          "ret_pct": -0.003
+          "equity": 9959.33,
+          "ret_pct": -0.0041
         },
         {
           "date": "2026-12-21",
-          "equity": 10008.29,
-          "ret_pct": 0.0008
+          "equity": 10016.34,
+          "ret_pct": 0.0016
         },
         {
           "date": "2026-12-22",
-          "equity": 9992.31,
-          "ret_pct": -0.0008
+          "equity": 9993.22,
+          "ret_pct": -0.0007
         },
         {
           "date": "2026-12-23",
-          "equity": 10043.22,
-          "ret_pct": 0.0043
+          "equity": 10051.34,
+          "ret_pct": 0.0051
         }
       ]
     },
@@ -5559,77 +5739,63 @@
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
       "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
       "budget_usd": 10000.0,
-      "equity": 10062.02,
-      "ret_pct": 0.0062,
-      "switches": 1,
+      "equity": 10075.11,
+      "ret_pct": 0.0075,
+      "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.5×).",
       "allocation": [
         {
           "id": "o5",
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
-          "weight_pct": 35.0,
-          "usd": 3521.71
+          "weight_pct": 40.0,
+          "usd": 4030.04
         },
         {
           "id": "cr_1h_mr2",
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
-          "weight_pct": 25.0,
-          "usd": 2515.51
-        },
-        {
-          "id": "macro_m2",
-          "label": "Macro Oro/Bonos/Índices (M2)",
-          "side": "LONG",
-          "weight_pct": 15.0,
-          "usd": 1509.3
+          "weight_pct": 35.0,
+          "usd": 3526.29
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
-          "weight_pct": 15.0,
-          "usd": 1509.3
-        },
-        {
-          "id": "cr_brk3",
-          "label": "Cripto Breakout 4H (BRK3)",
-          "side": "LONG",
-          "weight_pct": 10.0,
-          "usd": 1006.2
+          "weight_pct": 25.0,
+          "usd": 2518.78
         }
       ],
       "equity_curve": [
         {
           "date": "2026-12-18",
-          "equity": 9980.73,
-          "ret_pct": -0.0019
+          "equity": 9981.89,
+          "ret_pct": -0.0018
         },
         {
           "date": "2026-12-19",
-          "equity": 9952.15,
-          "ret_pct": -0.0048
+          "equity": 9934.98,
+          "ret_pct": -0.0065
         },
         {
           "date": "2026-12-20",
-          "equity": 9953.39,
-          "ret_pct": -0.0047
+          "equity": 9937.72,
+          "ret_pct": -0.0062
         },
         {
           "date": "2026-12-21",
-          "equity": 10009.79,
-          "ret_pct": 0.001
+          "equity": 10021.83,
+          "ret_pct": 0.0022
         },
         {
           "date": "2026-12-22",
-          "equity": 9985.81,
-          "ret_pct": -0.0014
+          "equity": 9987.1,
+          "ret_pct": -0.0013
         },
         {
           "date": "2026-12-23",
-          "equity": 10062.02,
-          "ret_pct": 0.0062
+          "equity": 10075.11,
+          "ret_pct": 0.0075
         }
       ]
     },
@@ -5638,8 +5804,8 @@
       "name": "Modo Fondeo / Prop-Firm (DD < 7%)",
       "rule": "Perfil Prop-Firm (DD objetivo < 7%): incluye 20–25% en colchón T-Bills/Carry + MR-ETFs + Macro M2 para máxima estabilidad mensual.",
       "budget_usd": 10000.0,
-      "equity": 10031.71,
-      "ret_pct": 0.0032,
+      "equity": 10033.35,
+      "ret_pct": 0.0033,
       "switches": 1,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
       "allocation": [
@@ -5648,67 +5814,67 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 25.0,
-          "usd": 2507.93
+          "usd": 2508.34
         },
         {
           "id": "macro_m2",
           "label": "Macro Oro/Bonos/Índices (M2)",
           "side": "LONG",
           "weight_pct": 20.0,
-          "usd": 2006.34
+          "usd": 2006.67
         },
         {
           "id": "cr_1h_mr2",
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
           "weight_pct": 20.0,
-          "usd": 2006.34
+          "usd": 2006.67
         },
         {
-          "id": "cash_carry",
-          "label": "Colchón T-Bills / Carry",
-          "side": "CASH",
+          "id": "cr_carry3",
+          "label": "Funding Carry Delta-Neutral (CARRY3)",
+          "side": "LONG",
           "weight_pct": 20.0,
-          "usd": 2006.34
+          "usd": 2006.67
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
           "weight_pct": 15.0,
-          "usd": 1504.76
+          "usd": 1505.0
         }
       ],
       "equity_curve": [
         {
           "date": "2026-12-18",
-          "equity": 9992.64,
+          "equity": 9992.72,
           "ret_pct": -0.0007
         },
         {
           "date": "2026-12-19",
-          "equity": 9973.59,
+          "equity": 9973.91,
           "ret_pct": -0.0026
         },
         {
           "date": "2026-12-20",
-          "equity": 9974.43,
-          "ret_pct": -0.0026
+          "equity": 9974.99,
+          "ret_pct": -0.0025
         },
         {
           "date": "2026-12-21",
-          "equity": 10014.64,
+          "equity": 10015.44,
           "ret_pct": 0.0015
         },
         {
           "date": "2026-12-22",
-          "equity": 9999.77,
-          "ret_pct": -0.0
+          "equity": 10001.71,
+          "ret_pct": 0.0002
         },
         {
           "date": "2026-12-23",
-          "equity": 10031.71,
-          "ret_pct": 0.0032
+          "equity": 10033.35,
+          "ret_pct": 0.0033
         }
       ]
     },
@@ -5799,6 +5965,21 @@
             "pnl_pct": null
           }
         ],
+        "trade_log": [
+          {
+            "ts": "2026-12-18",
+            "kind": "REBALANCEO",
+            "action": "REBALANCEO",
+            "symbol": "SPY, QQQ, EFA, EEM, GLD",
+            "side": "MIXTO",
+            "notional_usd": 10717.25,
+            "entry_price": null,
+            "exit_price": null,
+            "pnl_usd": null,
+            "ret_pct": null,
+            "reason": "Largo: VNQ +28%, XLE +5% | Corto: TLT -29%, IEF -18%, GLD -12%"
+          }
+        ],
         "equity_curve": [
           {
             "date": "2026-12-18",
@@ -5825,6 +6006,7 @@
         "last_key": "2026-12-21",
         "last_action": "En cash US3M esperando RSI(2)<15 (sin ETFs > SMA200).",
         "breakdown": [],
+        "trade_log": [],
         "equity_curve": [
           {
             "date": "2026-12-18",
@@ -5851,6 +6033,7 @@
         "last_key": "2026-12-21",
         "last_action": "En cash esperando fin de mes (2026-12-30, en 9d).",
         "breakdown": [],
+        "trade_log": [],
         "equity_curve": [
           {
             "date": "2026-12-18",
@@ -5875,8 +6058,36 @@
         "ret_pct": -0.0307,
         "closed_trades": 1,
         "last_key": "2026-12-23 16:00 UTC",
-        "last_action": "Bear en rebote (BTC $46,943 ≥ SMA20d $46,616): pausa en USDT esperando señal.",
+        "last_action": "Bear en rebote (BTC $46,678 ≥ SMA20d $46,652): pausa en USDT esperando señal.",
         "breakdown": [],
+        "trade_log": [
+          {
+            "ts": "2026-12-23 00:00 UTC",
+            "kind": "CIERRE",
+            "action": "CIERRA SHORT",
+            "symbol": "BTC",
+            "side": "CORTO",
+            "notional_usd": 5005.0,
+            "entry_price": 45370.62,
+            "exit_price": 48033.77,
+            "pnl_usd": -306.8,
+            "ret_pct": -0.0613,
+            "reason": "CRUCE_SMA20d"
+          },
+          {
+            "ts": "2026-12-18 16:00 UTC",
+            "kind": "APERTURA",
+            "action": "ABRE SHORT",
+            "symbol": "BTC",
+            "side": "CORTO",
+            "notional_usd": 5000.0,
+            "entry_price": 45370.62,
+            "exit_price": null,
+            "pnl_usd": null,
+            "ret_pct": null,
+            "reason": "BTC < SMA200d y SMA20d"
+          }
+        ],
         "equity_curve": [
           {
             "date": "2026-12-18",
@@ -5923,6 +6134,7 @@
         "last_key": "2026-12-23 16:00 UTC",
         "last_action": "Sin ruptura de canal 25d en las 10 Majors: 100% USDT.",
         "breakdown": [],
+        "trade_log": [],
         "equity_curve": [
           {
             "date": "2026-12-18",
@@ -5962,43 +6174,149 @@
         "asset_class": "Cripto 1H",
         "rule": "Reversión intradía 1H Bidireccional (validado 2022–2026: +32.3%/a, Sharpe 1.40, peor año +20.5%): compra caídas <=-6% en 6h (RSI2<10) y en Bear vende en corto disparos >=+6.9% (RSI2>90). Ejecución Limit/Maker (0.06% RT) + colateral USDT remunerado (4.5%/a). Salida SMA(8h), 14h o stop -4.5%.",
         "budget_usd": 10000.0,
-        "equity": 10358.46,
-        "cash_usd": 10358.46,
-        "ret_pct": 0.0358,
+        "equity": 10373.54,
+        "cash_usd": 10373.54,
+        "ret_pct": 0.0374,
         "closed_trades": 4,
-        "last_key": "2026-12-23 15:00 UTC",
+        "last_key": "2026-12-23 19:00 UTC",
         "last_action": "Vigilando 10 Majors cada 1h (caídas <=-6% o disparos >=+6.9%): 100% USDT.",
         "breakdown": [],
+        "trade_log": [
+          {
+            "ts": "2026-12-23 04:00 UTC",
+            "kind": "CIERRE",
+            "action": "CIERRA SHORT",
+            "symbol": "BTC",
+            "side": "CORTO",
+            "notional_usd": 2498.08,
+            "entry_price": 48754.86,
+            "exit_price": 47043.86,
+            "pnl_usd": 86.11,
+            "ret_pct": 0.0345,
+            "reason": "CAIDA_SMA8"
+          },
+          {
+            "ts": "2026-12-23 02:00 UTC",
+            "kind": "CIERRE",
+            "action": "CIERRA SHORT",
+            "symbol": "ADA",
+            "side": "CORTO",
+            "notional_usd": 2498.08,
+            "entry_price": 0.132,
+            "exit_price": 0.1268,
+            "pnl_usd": 96.88,
+            "ret_pct": 0.0388,
+            "reason": "CAIDA_SMA8"
+          },
+          {
+            "ts": "2026-12-23 02:00 UTC",
+            "kind": "CIERRE",
+            "action": "CIERRA SHORT",
+            "symbol": "SOL",
+            "side": "CORTO",
+            "notional_usd": 2498.08,
+            "entry_price": 61.8,
+            "exit_price": 58.94,
+            "pnl_usd": 114.08,
+            "ret_pct": 0.0457,
+            "reason": "CAIDA_SMA8"
+          },
+          {
+            "ts": "2026-12-23 02:00 UTC",
+            "kind": "CIERRE",
+            "action": "CIERRA SHORT",
+            "symbol": "DOGE",
+            "side": "CORTO",
+            "notional_usd": 2502.04,
+            "entry_price": 0.05141,
+            "exit_price": 0.04993,
+            "pnl_usd": 70.47,
+            "ret_pct": 0.0282,
+            "reason": "CAIDA_SMA8"
+          },
+          {
+            "ts": "2026-12-22 23:00 UTC",
+            "kind": "APERTURA",
+            "action": "ABRE SHORT",
+            "symbol": "ADA",
+            "side": "CORTO",
+            "notional_usd": 2497.34,
+            "entry_price": 0.132,
+            "exit_price": null,
+            "pnl_usd": null,
+            "ret_pct": null,
+            "reason": "6h +7.2% · RSI2=99"
+          },
+          {
+            "ts": "2026-12-22 23:00 UTC",
+            "kind": "APERTURA",
+            "action": "ABRE SHORT",
+            "symbol": "BTC",
+            "side": "CORTO",
+            "notional_usd": 2497.34,
+            "entry_price": 48754.86,
+            "exit_price": null,
+            "pnl_usd": null,
+            "ret_pct": null,
+            "reason": "6h +7.5% · RSI2=99"
+          },
+          {
+            "ts": "2026-12-22 23:00 UTC",
+            "kind": "APERTURA",
+            "action": "ABRE SHORT",
+            "symbol": "SOL",
+            "side": "CORTO",
+            "notional_usd": 2497.34,
+            "entry_price": 61.8,
+            "exit_price": null,
+            "pnl_usd": null,
+            "ret_pct": null,
+            "reason": "6h +7.6% · RSI2=99"
+          },
+          {
+            "ts": "2026-12-22 22:00 UTC",
+            "kind": "APERTURA",
+            "action": "ABRE SHORT",
+            "symbol": "DOGE",
+            "side": "CORTO",
+            "notional_usd": 2501.29,
+            "entry_price": 0.05141,
+            "exit_price": null,
+            "pnl_usd": null,
+            "ret_pct": null,
+            "reason": "6h +7.8% · RSI2=99"
+          }
+        ],
         "equity_curve": [
           {
             "date": "2026-12-18",
-            "equity": 10000.0,
+            "equity": 10000.4,
             "ret_pct": 0.0
           },
           {
             "date": "2026-12-19",
-            "equity": 10000.0,
-            "ret_pct": 0.0
+            "equity": 10001.6,
+            "ret_pct": 0.0002
           },
           {
             "date": "2026-12-20",
-            "equity": 10000.0,
-            "ret_pct": 0.0
+            "equity": 10002.8,
+            "ret_pct": 0.0003
           },
           {
             "date": "2026-12-21",
-            "equity": 10000.0,
-            "ret_pct": 0.0
+            "equity": 10004.0,
+            "ret_pct": 0.0004
           },
           {
             "date": "2026-12-22",
-            "equity": 9977.42,
-            "ret_pct": -0.0023
+            "equity": 9987.11,
+            "ret_pct": -0.0013
           },
           {
             "date": "2026-12-23",
-            "equity": 10358.46,
-            "ret_pct": 0.0358
+            "equity": 10373.54,
+            "ret_pct": 0.0374
           }
         ]
       },
@@ -6038,6 +6356,21 @@
             "usd": 3331.39,
             "price": null,
             "pnl_pct": 0.0545
+          }
+        ],
+        "trade_log": [
+          {
+            "ts": "2026-12-23 16:00 UTC",
+            "kind": "REBALANCEO",
+            "action": "CARRY TOP-3",
+            "symbol": "AVAX, BNB, BTC",
+            "side": "NEUTRAL",
+            "notional_usd": 9994.18,
+            "entry_price": null,
+            "exit_price": null,
+            "pnl_usd": null,
+            "ret_pct": null,
+            "reason": "Funding Hyperliquid: AVAX +10.9%, BNB +10.9%, BTC +10.9%"
           }
         ],
         "equity_curve": [
@@ -6136,5 +6469,5 @@
     "placebo_wins": "197/200 (98.5%)"
   },
   "crypto_updated_at": "2026-12-23 14:02 ET",
-  "crypto_1h_updated_at": "2026-12-23 10:00 ET"
+  "crypto_1h_updated_at": "2026-12-23 14:21 ET"
 }

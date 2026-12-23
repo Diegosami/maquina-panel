@@ -506,6 +506,22 @@
             </div>
             <div id="positionsContainer"></div>
           </section>
+
+          <section class="panel" style="margin-top:20px;" aria-label="Historial de movimientos reales">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Movimientos del Sistema · Compras, Ventas y Rebalanceos</h2>
+                <div class="panel-sub">Cada entrada, cierre con ganancia/pérdida real y ajuste de portafolio registrado automáticamente</div>
+              </div>
+              <div class="filter-group" role="group" aria-label="Filtrar movimientos">
+                <button class="pill-btn active" type="button" data-mov="all">Todos</button>
+                <button class="pill-btn" type="button" data-mov="CIERRE">Cierres ($)</button>
+                <button class="pill-btn" type="button" data-mov="APERTURA">Aperturas</button>
+                <button class="pill-btn" type="button" data-mov="REBALANCEO">Rebalanceos</button>
+              </div>
+            </div>
+            <div id="movementsContainer"></div>
+          </section>
         </div>
 
         <div>
@@ -834,6 +850,14 @@
         </div>
       </section>
 
+      <section class="panel" style="margin-bottom:14px;">
+        <div class="panel-head">
+          <h3 class="panel-title" style="font-size:13.5px;">Movimientos de Este Motor</h3>
+          <span class="panel-sub mono" id="drMovCount">0 registros</span>
+        </div>
+        <div id="drMovements"></div>
+      </section>
+
       <section class="panel">
         <div class="panel-head">
           <h3 class="panel-title" style="font-size:13.5px;">Última Decisión Registrada</h3>
@@ -849,6 +873,7 @@
     let hideUsd = false;
     let radarFilter = "all";
     let engineFilter = "all";
+    let movFilter = "all";
     let selectedUsSym = null;
     let selectedCrSym = null;
 
@@ -1278,6 +1303,67 @@
       </table></div>`;
     }
 
+    function collectAllMovements(d) {
+      const out = [];
+      const dt = d.director_total || {};
+      (dt.movements || []).forEach(ev => out.push(ev));
+      const ar = d.arena || {};
+      [...(ar.us || []), ...(ar.crypto || [])].forEach(r => {
+        (r.trade_log || []).forEach(ev => {
+          out.push({ motor_id: r.id, motor_kind: "arena", motor: r.name, ...ev });
+        });
+      });
+      out.sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));
+      return out;
+    }
+
+    function renderMovements(d) {
+      const box = document.getElementById("movementsContainer");
+      if (!box) return;
+      let rows = collectAllMovements(d);
+      if (movFilter !== "all") rows = rows.filter(r => r.kind === movFilter);
+      if (!rows.length) {
+        box.innerHTML = `<div class="empty-state"><strong>Sin movimientos en este filtro todavía.</strong> Cada compra, venta, short o rebalanceo que ejecuten los bots aparecerá aquí automáticamente.</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Fecha / Hora</th>
+            <th>Motor</th>
+            <th>Acción</th>
+            <th>Activo</th>
+            <th class="num">Precio</th>
+            <th class="num">Resultado</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody>${rows.slice(0, 35).map(ev => {
+          const actCls = ev.kind === "CIERRE" ? (Number(ev.pnl_usd || 0) >= 0 ? "ok" : "veto") : (ev.side === "CORTO" ? "trigger" : "watch");
+          const pxTxt = ev.entry_price != null && ev.exit_price != null
+            ? `${fmtPx(ev.entry_price)} → ${fmtPx(ev.exit_price)}`
+            : (ev.entry_price != null ? fmtPx(ev.entry_price) : (ev.notional_usd ? fmtUsd(ev.notional_usd) : "—"));
+          let resHtml = `<span style="color:var(--ink-dim);">Abierta / Ajuste</span>`;
+          if (ev.pnl_usd != null) {
+            const pCls = Number(ev.pnl_usd) >= 0 ? "pos" : "neg";
+            const pctStr = ev.ret_pct != null ? ` (${fmtPct(ev.ret_pct, 1)})` : "";
+            resHtml = `<strong class="${pCls}">${fmtSignedUsd(ev.pnl_usd)}${pctStr}</strong>`;
+          }
+          const shortMotor = String(ev.motor || "").split("·")[0].trim();
+          const clk = ev.motor_id ? `onclick="openStrategyDetail('${esc(ev.motor_kind || 'spec')}', '${esc(ev.motor_id)}')"` : "";
+          return `<tr class="${ev.motor_id ? 'clickable' : ''}" ${clk}>
+            <td class="mono" style="font-size:11.5px;color:var(--ink-muted);white-space:nowrap;">${esc(String(ev.ts || "").replace(" UTC", ""))}</td>
+            <td style="font-weight:600;white-space:nowrap;">${esc(shortMotor)}</td>
+            <td><span class="badge ${actCls}">${esc(ev.action || ev.kind)}</span></td>
+            <td class="mono" style="font-weight:600;">${esc(ev.symbol || "—")}</td>
+            <td class="num mono" style="font-size:12px;white-space:nowrap;">${pxTxt}</td>
+            <td class="num mono" style="white-space:nowrap;">${resHtml}</td>
+            <td style="font-size:12px;color:var(--ink-muted);max-width:220px;">${esc(ev.reason || "—")}</td>
+          </tr>`;
+        }).join("")}</tbody>
+      </table></div>`;
+    }
+
     function renderUsInspector(item) {
       if (!item || !document.getElementById("usInspTitle")) return;
       selectedUsSym = item.symbol;
@@ -1698,6 +1784,39 @@
         fmtY: (v) => hideUsd ? `${((v / budget - 1) * 100).toFixed(1)}%` : `$${Math.round(v).toLocaleString("en-US")}`,
       });
 
+      // Movimientos propios de este motor (o consolidado global para portafolios maestros)
+      const drMovBox = document.getElementById("drMovements");
+      const drMovCnt = document.getElementById("drMovCount");
+      if (drMovBox) {
+        const tlog = kind === "master"
+          ? (dt.movements || []).slice(0, 15)
+          : (item.trade_log || []).slice(0, 20);
+        if (drMovCnt) drMovCnt.textContent = `${tlog.length} registro(s)`;
+        if (!tlog.length) {
+          drMovBox.innerHTML = `<div class="empty-state" style="padding:14px 16px;">Sin compras ni ventas cerradas aún en este motor.</div>`;
+        } else {
+          drMovBox.innerHTML = `<div class="table-wrap"><table>
+            <thead><tr><th>Fecha</th><th>Acción</th><th>Activo</th><th class="num">Precio</th><th class="num">PnL</th></tr></thead>
+            <tbody>${tlog.map(ev => {
+              const aCls = ev.kind === "CIERRE" ? (Number(ev.pnl_usd || 0) >= 0 ? "ok" : "veto") : (ev.side === "CORTO" ? "trigger" : "watch");
+              const pxStr = ev.entry_price != null && ev.exit_price != null
+                ? `${fmtPx(ev.entry_price)} → ${fmtPx(ev.exit_price)}`
+                : (ev.entry_price != null ? fmtPx(ev.entry_price) : "—");
+              const pnlStr = ev.pnl_usd != null
+                ? `<strong class="${Number(ev.pnl_usd) >= 0 ? 'pos' : 'neg'}">${fmtSignedUsd(ev.pnl_usd)}</strong>`
+                : `<span style="color:var(--ink-dim);">${esc(ev.reason || "—").slice(0, 22)}</span>`;
+              return `<tr>
+                <td class="mono" style="font-size:11px;color:var(--ink-muted);white-space:nowrap;">${esc(String(ev.ts || "").replace(" UTC", "").slice(5))}</td>
+                <td><span class="badge ${aCls}">${esc(ev.action || ev.kind)}</span></td>
+                <td class="mono"><strong>${esc(ev.symbol || "—")}</strong></td>
+                <td class="num mono" style="font-size:11.5px;white-space:nowrap;">${pxStr}</td>
+                <td class="num mono" style="font-size:11.5px;white-space:nowrap;">${pnlStr}</td>
+              </tr>`;
+            }).join("")}</tbody>
+          </table></div>`;
+        }
+      }
+
       document.getElementById("stratModal").classList.remove("view-hidden");
     }
 
@@ -1708,6 +1827,7 @@
       renderKpis(DATA);
       renderTopCharts(DATA);
       renderPositions(DATA);
+      renderMovements(DATA);
       renderRadar(DATA);
       renderCrypto(DATA);
       renderArena(DATA);
@@ -1739,6 +1859,14 @@
         engineFilter = btn.dataset.eng;
         document.querySelectorAll(".pill-btn[data-eng]").forEach((b) => b.classList.toggle("active", b === btn));
         renderAllEnginesTable(DATA);
+      });
+    });
+
+    document.querySelectorAll(".pill-btn[data-mov]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        movFilter = btn.dataset.mov;
+        document.querySelectorAll(".pill-btn[data-mov]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderMovements(DATA);
       });
     });
 
