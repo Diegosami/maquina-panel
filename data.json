@@ -5085,7 +5085,7 @@
     }
   },
   "crypto_updated_at": "2026-12-23 19:17 ET",
-  "crypto_1h_updated_at": "2026-12-23 20:22 ET",
+  "crypto_1h_updated_at": "2026-12-24 03:43 ET",
   "combo_60_40": {
     "weights": "60% US O5 + 40% Cripto C3 Spot",
     "budget_usd": 10000.0,
@@ -5535,7 +5535,7 @@
       "spy_vol20_pct": 21.1,
       "btc_close": 47067.71,
       "btc_sma1200": 68664.07,
-      "updated_at": "2026-12-24 01:00 UTC"
+      "updated_at": "2026-12-24 08:00 UTC"
     },
     "reconstructed_launch": "2026-12-18..2026-12-23",
     "carry_comparison": {
@@ -5543,21 +5543,21 @@
       "mode": "paper",
       "baseline": {
         "date": "2026-12-24",
-        "with": 10035.71,
-        "without": 10035.58
+        "with": 10035.73,
+        "without": 10035.6
       },
       "daily": [
         {
           "date": "2026-12-24",
-          "with": 10035.71,
-          "without": 10035.58
+          "with": 10035.73,
+          "without": 10035.6
         }
       ],
       "missing_bars": {
         "1": {
-          "count": 4,
-          "previous": "2026-12-23 20:00 UTC",
-          "current": "2026-12-24 01:00 UTC"
+          "count": 10,
+          "previous": "2026-12-24 01:00 UTC",
+          "current": "2026-12-24 08:00 UTC"
         }
       },
       "settlement": {
@@ -5841,7 +5841,7 @@
       "paper_curve": [
         {
           "date": "2026-12-24",
-          "equity": 10035.71,
+          "equity": 10035.73,
           "ret_pct": 0.0036,
           "origin": "paper"
         }
@@ -5850,7 +5850,7 @@
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
       "rule": "Cerebro unificado 1.0× (0% margen): rota dinámicamente entre Acciones US O5, Macro Oro/Bonos M2, MR-ETFs y Cripto Bidireccional según clima.",
       "budget_usd": 10000.0,
-      "equity": 10035.71,
+      "equity": 10035.73,
       "ret_pct": 0.0036,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
@@ -5860,14 +5860,14 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 40.0,
-          "usd": 4014.28
+          "usd": 4014.29
         },
         {
           "id": "cr_1h_mr2",
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
           "weight_pct": 35.0,
-          "usd": 3512.5
+          "usd": 3512.51
         },
         {
           "id": "cr_c5",
@@ -5916,7 +5916,7 @@
         },
         {
           "date": "2026-12-24",
-          "equity": 10035.71,
+          "equity": 10035.73,
           "ret_pct": 0.0036,
           "origin": "paper"
         }
@@ -5928,7 +5928,7 @@
       "paper_curve": [
         {
           "date": "2026-12-24",
-          "equity": 10050.29,
+          "equity": 10050.32,
           "ret_pct": 0.005,
           "origin": "paper"
         }
@@ -5937,7 +5937,7 @@
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
       "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
       "budget_usd": 10000.0,
-      "equity": 10050.29,
+      "equity": 10050.32,
       "ret_pct": 0.005,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.5×).",
@@ -5947,21 +5947,21 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 40.0,
-          "usd": 4020.12
+          "usd": 4020.13
         },
         {
           "id": "cr_1h_mr2",
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
           "weight_pct": 35.0,
-          "usd": 3517.6
+          "usd": 3517.61
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
           "weight_pct": 25.0,
-          "usd": 2512.57
+          "usd": 2512.58
         }
       ],
       "equity_curve": [
@@ -6003,7 +6003,7 @@
         },
         {
           "date": "2026-12-24",
-          "equity": 10050.29,
+          "equity": 10050.32,
           "ret_pct": 0.005,
           "origin": "paper"
         }
@@ -6015,7 +6015,7 @@
       "paper_curve": [
         {
           "date": "2026-12-24",
-          "equity": 10034.1,
+          "equity": 10034.11,
           "ret_pct": 0.0034,
           "origin": "paper"
         }
@@ -6024,7 +6024,7 @@
       "name": "Modo Fondeo / Prop-Firm (DD < 7%)",
       "rule": "Perfil Prop-Firm (DD objetivo < 7%): incluye 20–25% en colchón T-Bills/Carry + MR-ETFs + Macro M2 para máxima estabilidad mensual.",
       "budget_usd": 10000.0,
-      "equity": 10034.1,
+      "equity": 10034.11,
       "ret_pct": 0.0034,
       "switches": 1,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
@@ -6104,7 +6104,7 @@
         },
         {
           "date": "2026-12-24",
-          "equity": 10034.1,
+          "equity": 10034.11,
           "ret_pct": 0.0034,
           "origin": "paper"
         }
@@ -6272,7 +6272,7 @@
         "id": "tom_qqq",
         "name": "TOM-QQQ · Flujos Fin de Mes (5d/mes)",
         "asset_class": "Índices US (Estacional)",
-        "rule": "Flujos forzados de fin de mes (17 años validados): compra QQQ los últimos 2 días hábiles del mes y vende al 3er día hábil del siguiente; los otros 16 días descansa en cash US3M.",
+        "rule": "Simula QQQ durante las dos últimas sesiones del mes y las tres primeras del siguiente. Sale en la primera sesión posterior. Comisión del 0,02 % por lado.",
         "budget_usd": 10000.0,
         "equity": 10004.77,
         "cash_usd": 10004.77,
@@ -6307,7 +6307,7 @@
         "id": "cr_c5",
         "name": "C5 · Cripto Bidir + Short BTC 50%",
         "asset_class": "Cripto 4H",
-        "rule": "Bidireccional por tendencia de Bitcoin: en Alcista (> SMA200) mantiene 30% BTC Spot + pánicos -12%; en Bajista (< SMA200 y < SMA20d) abre 50% SHORT BTC con stop duro -3.5% y pausa 24h anti-látigo.",
+        "rule": "Simula BTC al 30 % en tendencia alcista y cortos al 50 % en tendencia bajista confirmada. El umbral del corto es 3,5 %. Un salto de apertura puede aumentar la pérdida. Pausa de seis velas de 4 h.",
         "budget_usd": 10000.0,
         "equity": 9630.86,
         "cash_usd": 9630.86,
@@ -6419,7 +6419,7 @@
         "id": "cr_brk3",
         "name": "BRK3 · Breakout 4H Bidir (25d/10d)",
         "asset_class": "Cripto 4H",
-        "rule": "Breakout Donchian 4H Bidireccional en 10 Majors: largo al romper máximo de 25 días, corto al romper mínimo de 25 días; salida canal 10d o stop 3×ATR.",
+        "rule": "Rupturas de canal en velas de 4 h. Evalúa la salida al cierre y calcula la distancia del stop con tres veces la media de 20 cambios absolutos entre cierres.",
         "budget_usd": 10000.0,
         "equity": 10000.0,
         "cash_usd": 10000.0,
@@ -6478,13 +6478,13 @@
         "id": "cr_1h_mr2",
         "name": "CR-1H-MR2 · Reversión 1H Bidir (±6%)",
         "asset_class": "Cripto 1H",
-        "rule": "Simulación de reversión en velas de una hora. Supone 0,06% de comisión de ida y vuelta y 4,5% anual en el efectivo ocioso.",
+        "rule": "Simula reversión con salida al cierre horario. El umbral del 4,5 % no limita la pérdida dentro de la vela. Supone 0,06 % de comisión de ida y vuelta y 4,5 % anual sobre efectivo libre.",
         "budget_usd": 10000.0,
-        "equity": 10373.64,
-        "cash_usd": 10373.64,
+        "equity": 10373.69,
+        "cash_usd": 10373.69,
         "ret_pct": 0.0374,
         "closed_trades": 4,
-        "last_key": "2026-12-24 01:00 UTC",
+        "last_key": "2026-12-24 08:00 UTC",
         "last_action": "Vigilando 10 Majors cada 1h (caídas <=-6% o disparos >=+6.9%): 100% USDT.",
         "breakdown": [],
         "trade_log": [
@@ -6632,7 +6632,7 @@
           },
           {
             "date": "2026-12-24",
-            "equity": 10373.64,
+            "equity": 10373.69,
             "ret_pct": 0.0374,
             "origin": "paper"
           }
