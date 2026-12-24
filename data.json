@@ -5085,7 +5085,7 @@
     }
   },
   "crypto_updated_at": "2026-12-23 19:17 ET",
-  "crypto_1h_updated_at": "2026-12-23 15:36 ET",
+  "crypto_1h_updated_at": "2026-12-23 20:22 ET",
   "combo_60_40": {
     "weights": "60% US O5 + 40% Cripto C3 Spot",
     "budget_usd": 10000.0,
@@ -5535,7 +5535,7 @@
       "spy_vol20_pct": 21.1,
       "btc_close": 47067.71,
       "btc_sma1200": 68664.07,
-      "updated_at": "2026-12-24 00:00 UTC"
+      "updated_at": "2026-12-24 01:00 UTC"
     },
     "reconstructed_launch": "2026-12-18..2026-12-23",
     "carry_comparison": {
@@ -5543,17 +5543,23 @@
       "mode": "paper",
       "baseline": {
         "date": "2026-12-24",
-        "with": 10035.69,
-        "without": 10035.56
+        "with": 10035.71,
+        "without": 10035.58
       },
       "daily": [
         {
           "date": "2026-12-24",
-          "with": 10035.69,
-          "without": 10035.56
+          "with": 10035.71,
+          "without": 10035.58
         }
       ],
-      "missing_bars": {},
+      "missing_bars": {
+        "1": {
+          "count": 4,
+          "previous": "2026-12-23 20:00 UTC",
+          "current": "2026-12-24 01:00 UTC"
+        }
+      },
       "settlement": {
         "from": "2026-12-23 20:00 UTC",
         "to": "2026-12-24 00:00 UTC",
@@ -5835,7 +5841,7 @@
       "paper_curve": [
         {
           "date": "2026-12-24",
-          "equity": 10035.69,
+          "equity": 10035.71,
           "ret_pct": 0.0036,
           "origin": "paper"
         }
@@ -5844,7 +5850,7 @@
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
       "rule": "Cerebro unificado 1.0× (0% margen): rota dinámicamente entre Acciones US O5, Macro Oro/Bonos M2, MR-ETFs y Cripto Bidireccional según clima.",
       "budget_usd": 10000.0,
-      "equity": 10035.69,
+      "equity": 10035.71,
       "ret_pct": 0.0036,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
@@ -5861,14 +5867,14 @@
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
           "weight_pct": 35.0,
-          "usd": 3512.49
+          "usd": 3512.5
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
           "weight_pct": 25.0,
-          "usd": 2508.92
+          "usd": 2508.93
         }
       ],
       "equity_curve": [
@@ -5910,7 +5916,7 @@
         },
         {
           "date": "2026-12-24",
-          "equity": 10035.69,
+          "equity": 10035.71,
           "ret_pct": 0.0036,
           "origin": "paper"
         }
@@ -5922,7 +5928,7 @@
       "paper_curve": [
         {
           "date": "2026-12-24",
-          "equity": 10050.26,
+          "equity": 10050.29,
           "ret_pct": 0.005,
           "origin": "paper"
         }
@@ -5931,7 +5937,7 @@
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
       "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
       "budget_usd": 10000.0,
-      "equity": 10050.26,
+      "equity": 10050.29,
       "ret_pct": 0.005,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.5×).",
@@ -5941,14 +5947,14 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 40.0,
-          "usd": 4020.1
+          "usd": 4020.12
         },
         {
           "id": "cr_1h_mr2",
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
           "weight_pct": 35.0,
-          "usd": 3517.59
+          "usd": 3517.6
         },
         {
           "id": "cr_c5",
@@ -5997,7 +6003,7 @@
         },
         {
           "date": "2026-12-24",
-          "equity": 10050.26,
+          "equity": 10050.29,
           "ret_pct": 0.005,
           "origin": "paper"
         }
@@ -6009,7 +6015,7 @@
       "paper_curve": [
         {
           "date": "2026-12-24",
-          "equity": 10034.09,
+          "equity": 10034.1,
           "ret_pct": 0.0034,
           "origin": "paper"
         }
@@ -6018,7 +6024,7 @@
       "name": "Modo Fondeo / Prop-Firm (DD < 7%)",
       "rule": "Perfil Prop-Firm (DD objetivo < 7%): incluye 20–25% en colchón T-Bills/Carry + MR-ETFs + Macro M2 para máxima estabilidad mensual.",
       "budget_usd": 10000.0,
-      "equity": 10034.09,
+      "equity": 10034.1,
       "ret_pct": 0.0034,
       "switches": 1,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
@@ -6028,7 +6034,7 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 25.0,
-          "usd": 2508.52
+          "usd": 2508.53
         },
         {
           "id": "macro_m2",
@@ -6056,7 +6062,7 @@
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "SHORT",
           "weight_pct": 15.0,
-          "usd": 1505.11
+          "usd": 1505.12
         }
       ],
       "equity_curve": [
@@ -6098,7 +6104,7 @@
         },
         {
           "date": "2026-12-24",
-          "equity": 10034.09,
+          "equity": 10034.1,
           "ret_pct": 0.0034,
           "origin": "paper"
         }
@@ -6474,11 +6480,11 @@
         "asset_class": "Cripto 1H",
         "rule": "Simulación de reversión en velas de una hora. Supone 0,06% de comisión de ida y vuelta y 4,5% anual en el efectivo ocioso.",
         "budget_usd": 10000.0,
-        "equity": 10373.59,
-        "cash_usd": 10373.59,
+        "equity": 10373.64,
+        "cash_usd": 10373.64,
         "ret_pct": 0.0374,
         "closed_trades": 4,
-        "last_key": "2026-12-23 20:00 UTC",
+        "last_key": "2026-12-24 01:00 UTC",
         "last_action": "Vigilando 10 Majors cada 1h (caídas <=-6% o disparos >=+6.9%): 100% USDT.",
         "breakdown": [],
         "trade_log": [
@@ -6623,6 +6629,12 @@
             "equity": 10373.59,
             "ret_pct": 0.0374,
             "origin": "reconstructed"
+          },
+          {
+            "date": "2026-12-24",
+            "equity": 10373.64,
+            "ret_pct": 0.0374,
+            "origin": "paper"
           }
         ]
       },
