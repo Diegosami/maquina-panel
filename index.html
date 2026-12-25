@@ -1689,7 +1689,7 @@
           budget = Number(item.budget_usd || 10000);
           breakdown = (item.allocation || []).map(a => ({
             symbol: a.label,
-            side: a.side === "SHORT" ? "CORTO" : (a.side === "CASH" ? "EFECTIVO" : "ACTIVO"),
+            side: ({ SHORT: "CORTO", CASH: "EFECTIVO", MIXED: "MIXTO" })[a.side] || "ACTIVO",
             pct: a.weight_pct,
             usd: a.usd,
           }));
