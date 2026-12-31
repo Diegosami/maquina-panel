@@ -5150,7 +5150,7 @@
     }
   },
   "crypto_updated_at": "2026-12-30 19:27 ET",
-  "crypto_1h_updated_at": "2026-12-30 20:00 ET",
+  "crypto_1h_updated_at": "2026-12-30 21:33 ET",
   "combo_60_40": {
     "weights": "60% US O5 + 40% Cripto C3 Spot",
     "budget_usd": 10000.0,
@@ -5866,7 +5866,7 @@
       "spy_vol20_pct": 20.5,
       "btc_close": 49999.98,
       "btc_sma1200": 68176.21,
-      "updated_at": "2026-12-31 01:00 UTC",
+      "updated_at": "2026-12-31 02:00 UTC",
       "last_us_date": "2026-12-30",
       "pending_us": []
     },
@@ -5917,8 +5917,8 @@
         },
         {
           "date": "2026-12-31",
-          "with": 10027.59,
-          "without": 10036.02
+          "with": 10027.61,
+          "without": 10036.04
         }
       ],
       "missing_bars": {
@@ -6325,7 +6325,7 @@
     ],
     "maquina_total": {
       "paper_from": "2026-12-24",
-      "paper_ret_pct": -0.000879,
+      "paper_ret_pct": -0.000877,
       "paper_curve": [
         {
           "date": "2026-12-24",
@@ -6371,7 +6371,7 @@
         },
         {
           "date": "2026-12-31",
-          "equity": 10027.59,
+          "equity": 10027.61,
           "ret_pct": 0.0028,
           "origin": "paper"
         }
@@ -6380,18 +6380,18 @@
       "name": "LA MÁQUINA TOTAL · 1.0× (0% margen)",
       "rule": "Cartera base 1× de O5 y cripto. La financiación adicional de QQQ y CARRY3 se estima por separado en papel.",
       "cash_check": {
-        "as_of": "CR1H:2026-12-31 01:00 UTC",
+        "as_of": "CR1H:2026-12-31 02:00 UTC",
         "marks": {
           "o5": "2026-12-30",
-          "cr_1h_mr2": "2026-12-31 01:00 UTC",
+          "cr_1h_mr2": "2026-12-31 02:00 UTC",
           "cr_c5": "2026-12-31 00:00 UTC"
         },
         "status": "covered_estimate",
         "missing": [],
         "core_committed_usd": 0.0,
-        "core_free_usd": 10027.59,
+        "core_free_usd": 10027.61,
         "qqq_usd": 3008.28,
-        "carry_reserve_usd": 5013.8,
+        "carry_reserve_usd": 5013.81,
         "shortfall_usd": 0.0,
         "shortfall_without_carry_usd": 0.0,
         "execution_verified": false
@@ -6399,7 +6399,7 @@
       "funded": {
         "experiment": 436,
         "base": 10036.27,
-        "core": 2005.8143109112143,
+        "core": 2005.8176938081444,
         "qqq": 3006.839342031153,
         "pairs": {
           "BTC": 1670.5493206571446,
@@ -6497,8 +6497,8 @@
           {
             "date": "2026-12-31",
             "funded": 10024.3,
-            "control": 10027.59,
-            "core": 2005.81,
+            "control": 10027.61,
+            "core": 2005.82,
             "qqq": 3006.84,
             "carry": 5011.65,
             "fees": 16.487831,
@@ -6510,9 +6510,9 @@
         "start": "CR1H:2026-12-24 20:00 UTC",
         "initial_gaps": 22,
         "incidents": 0,
-        "seq": 87,
-        "key": "CR1H:2026-12-31 01:00 UTC",
-        "equity": 10024.301614913802,
+        "seq": 88,
+        "key": "CR1H:2026-12-31 02:00 UTC",
+        "equity": 10024.30499781073,
         "pending": [],
         "gaps": 105,
         "carry_key": "2026-12-31 00:00 UTC",
@@ -6602,7 +6602,7 @@
           {
             "date": "2026-12-31",
             "with_qqq": 10024.3,
-            "without_qqq": 10024.9,
+            "without_qqq": 10024.91,
             "qqq": 3006.84,
             "reserved": 3007.44,
             "cycles": 0,
@@ -6612,9 +6612,9 @@
         ],
         "initial_gaps": 9,
         "invalid": true,
-        "as_of": "CR1H:2026-12-31 01:00 UTC",
-        "with_qqq": 10024.301614913802,
-        "without_qqq": 10024.902982782209,
+        "as_of": "CR1H:2026-12-31 02:00 UTC",
+        "with_qqq": 10024.30499781073,
+        "without_qqq": 10024.906365679137,
         "delta": -0.6013678684062143,
         "entry_o5_fraction": 0.0
       },
@@ -6628,10 +6628,10 @@
         "o5_positions": 0,
         "qqq_on": true,
         "o5_pending": false,
-        "as_of": "CR1H:2026-12-31 01:00 UTC"
+        "as_of": "CR1H:2026-12-31 02:00 UTC"
       },
       "budget_usd": 10000.0,
-      "equity": 10027.59,
+      "equity": 10027.61,
       "ret_pct": 0.0028,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0× + Fin de Mes QQQ (+30%)).",
@@ -6739,7 +6739,7 @@
         },
         {
           "date": "2026-12-31",
-          "equity": 10027.59,
+          "equity": 10027.61,
           "ret_pct": 0.0028,
           "origin": "paper"
         }
@@ -6747,7 +6747,7 @@
     },
     "maquina_total_15x": {
       "paper_from": "2026-12-24",
-      "paper_ret_pct": -0.001239,
+      "paper_ret_pct": -0.001236,
       "paper_curve": [
         {
           "date": "2026-12-24",
@@ -6793,25 +6793,25 @@
         },
         {
           "date": "2026-12-31",
-          "equity": 10037.28,
+          "equity": 10037.31,
           "ret_pct": 0.0037,
           "origin": "paper"
         }
       ],
       "id": "maquina_total_15x",
       "cash_check": {
-        "as_of": "CR1H:2026-12-31 01:00 UTC",
+        "as_of": "CR1H:2026-12-31 02:00 UTC",
         "marks": {
           "o5": "2026-12-30",
-          "cr_1h_mr2": "2026-12-31 01:00 UTC",
+          "cr_1h_mr2": "2026-12-31 02:00 UTC",
           "cr_c5": "2026-12-31 00:00 UTC"
         },
         "status": "covered_estimate",
         "missing": [],
         "core_committed_usd": 0.0,
-        "core_free_usd": 15055.92,
-        "qqq_usd": 4014.91,
-        "carry_reserve_usd": 5018.64,
+        "core_free_usd": 15055.97,
+        "qqq_usd": 4014.92,
+        "carry_reserve_usd": 5018.65,
         "shortfall_usd": 0.0,
         "shortfall_without_carry_usd": 0.0,
         "execution_verified": false
@@ -6819,7 +6819,7 @@
       "funded": {
         "experiment": 436,
         "base": 10050.88,
-        "core": 1004.65422802413,
+        "core": 1004.6567696166034,
         "qqq": 4013.9991484242596,
         "pairs": {
           "BTC": 1672.5491789938724,
@@ -6917,8 +6917,8 @@
           {
             "date": "2026-12-31",
             "funded": 10036.3,
-            "control": 10037.28,
-            "core": 1004.65,
+            "control": 10037.31,
+            "core": 1004.66,
             "qqq": 4014.0,
             "carry": 5017.65,
             "fees": 16.712133,
@@ -6930,9 +6930,9 @@
         "start": "CR1H:2026-12-24 20:00 UTC",
         "initial_gaps": 22,
         "incidents": 0,
-        "seq": 87,
-        "key": "CR1H:2026-12-31 01:00 UTC",
-        "equity": 10036.300913430006,
+        "seq": 88,
+        "key": "CR1H:2026-12-31 02:00 UTC",
+        "equity": 10036.30345502248,
         "pending": [],
         "gaps": 105,
         "carry_key": "2026-12-31 00:00 UTC",
@@ -6954,7 +6954,7 @@
       "name": "LA MÁQUINA TOTAL · 1.5× (Pool Compartido)",
       "rule": "Mismo cerebro multi-activo a 1.5× (pool compartido / margen suave pagando 6.5%/año sobre el 0.5× adicional).",
       "budget_usd": 10000.0,
-      "equity": 10037.28,
+      "equity": 10037.31,
       "ret_pct": 0.0037,
       "switches": 0,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.5× + Fin de Mes QQQ (+40%)).",
@@ -6964,21 +6964,21 @@
           "label": "Acciones US Pánico (O5)",
           "side": "LONG",
           "weight_pct": 40.0,
-          "usd": 4014.91
+          "usd": 4014.92
         },
         {
           "id": "cr_1h_mr2",
           "label": "Cripto Reversión 1H Bidir (MR2)",
           "side": "LONG",
           "weight_pct": 35.0,
-          "usd": 3513.05
+          "usd": 3513.06
         },
         {
           "id": "cr_c5",
           "label": "Cripto Bidir Short BTC (C5)",
           "side": "CASH",
           "weight_pct": 25.0,
-          "usd": 2509.32
+          "usd": 2509.33
         }
       ],
       "equity_curve": [
@@ -7062,7 +7062,7 @@
         },
         {
           "date": "2026-12-31",
-          "equity": 10037.28,
+          "equity": 10037.31,
           "ret_pct": 0.0037,
           "origin": "paper"
         }
@@ -7070,7 +7070,7 @@
     },
     "modo_fondeo": {
       "paper_from": "2026-12-24",
-      "paper_ret_pct": -0.000152,
+      "paper_ret_pct": -0.000151,
       "paper_curve": [
         {
           "date": "2026-12-24",
@@ -7116,7 +7116,7 @@
         },
         {
           "date": "2026-12-31",
-          "equity": 10038.94,
+          "equity": 10038.95,
           "ret_pct": 0.0039,
           "origin": "paper"
         }
@@ -7125,7 +7125,7 @@
       "name": "Modo Fondeo / Prop-Firm (DD < 7%)",
       "rule": "Perfil Prop-Firm (DD objetivo < 7%): incluye 20–25% en colchón T-Bills/Carry + MR-ETFs + Macro M2 para máxima estabilidad mensual.",
       "budget_usd": 10000.0,
-      "equity": 10038.94,
+      "equity": 10038.95,
       "ret_pct": 0.0039,
       "switches": 1,
       "last_action": "Clima estable (US_TURB+CR_BEAR, 1.0×).",
@@ -7247,7 +7247,7 @@
         },
         {
           "date": "2026-12-31",
-          "equity": 10038.94,
+          "equity": 10038.95,
           "ret_pct": 0.0039,
           "origin": "paper"
         }
@@ -7844,15 +7844,15 @@
         "asset_class": "Cripto 1H",
         "rule": "Simula reversión con salida al cierre horario. El umbral del 4,5 % no limita la pérdida dentro de la vela. Supone 0,06 % de comisión de ida y vuelta y 4,5 % anual sobre efectivo libre.",
         "budget_usd": 10000.0,
-        "equity": 10376.24,
-        "cash_usd": 10376.24,
+        "equity": 10376.29,
+        "cash_usd": 10376.29,
         "ret_pct": 0.0376,
         "closed_trades": 4,
-        "last_key": "2026-12-31 01:00 UTC",
+        "last_key": "2026-12-31 02:00 UTC",
         "data_pending": null,
         "positions_touched": 0,
         "last_touch": null,
-        "idle_income_usd": 2.71809216,
+        "idle_income_usd": 2.77139476,
         "true_range_mean20": null,
         "last_action": "Vigilando 10 Majors cada 1h (caídas <=-6% o disparos >=+6.9%): 100% USDT.",
         "breakdown": [],
@@ -8043,7 +8043,7 @@
           },
           {
             "date": "2026-12-31",
-            "equity": 10376.24,
+            "equity": 10376.29,
             "ret_pct": 0.0376,
             "origin": "paper"
           }
